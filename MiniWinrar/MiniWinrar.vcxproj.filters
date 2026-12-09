@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="app">
+      <UniqueIdentifier>{078EF52A-0CEF-5927-927E-60B01F191284}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="bricks">
+      <UniqueIdentifier>{13902E01-BEEA-5BD4-8075-DF458265829F}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="bricks\cng">
+      <UniqueIdentifier>{C21BA33B-9B90-5B12-982B-3963C120C7A5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="bricks\folderkeystore">
+      <UniqueIdentifier>{5C1E0F89-C5BF-5518-94A1-A13069873EF9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="bricks\store">
+      <UniqueIdentifier>{2BAA8427-1007-587C-822F-F7991E67113C}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="bricks\win32fs">
+      <UniqueIdentifier>{F2F6D4D9-AF54-5622-B0CA-1C09EE7F7E1A}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="bricks\lzma">
+      <UniqueIdentifier>{3C7E4A21-9B5D-4F61-8A2E-5D0B7C9E1F42}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="bricks\zlib">
+      <UniqueIdentifier>{181450C6-4A0D-58EA-AA8A-663D196E72FA}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="core">
+      <UniqueIdentifier>{A883CA39-EF9B-5B00-B360-AD30E4ADF275}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="platform">
+      <UniqueIdentifier>{18AD27D0-44C6-5D82-8246-35468BEC4DFC}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="platform\windows">
+      <UniqueIdentifier>{4A9A04E6-E65E-5642-8AFA-3106E7656F47}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="bricks\cng\CngAesCbc.h">
+      <Filter>bricks\cng</Filter>
+    </ClInclude>
+    <ClInclude Include="bricks\cng\CngAesCbcHmac.h">
+      <Filter>bricks\cng</Filter>
+    </ClInclude>
+    <ClInclude Include="bricks\cng\CngCommon.h">
+      <Filter>bricks\cng</Filter>
+    </ClInclude>
+    <ClInclude Include="bricks\cng\CngRandom.h">
+      <Filter>bricks\cng</Filter>
+    </ClInclude>
+    <ClInclude Include="bricks\cng\CngRsa.h">
+      <Filter>bricks\cng</Filter>
+    </ClInclude>
+    <ClInclude Include="bricks\folderkeystore\FolderKeyStore.h">
+      <Filter>bricks\folderkeystore</Filter>
+    </ClInclude>
+    <ClInclude Include="bricks\store\StoreCodec.h">
+      <Filter>bricks\store</Filter>
+    </ClInclude>
+    <ClInclude Include="bricks\win32fs\Win32FileSystem.h">
+      <Filter>bricks\win32fs</Filter>
+    </ClInclude>
+    <ClInclude Include="bricks\lzma\LzmaCodec.h">
+      <Filter>bricks\lzma</Filter>
+    </ClInclude>
+    <ClInclude Include="bricks\zlib\DeflateCodec.h">
+      <Filter>bricks\zlib</Filter>
+    </ClInclude>
+    <ClInclude Include="core\Bytes.h">
+      <Filter>core</Filter>
+    </ClInclude>
+    <ClInclude Include="core\Components.h">
+      <Filter>core</Filter>
+    </ClInclude>
+    <ClInclude Include="core\Compression.h">
+      <Filter>core</Filter>
+    </ClInclude>
+    <ClInclude Include="core\Crypto.h">
+      <Filter>core</Filter>
+    </ClInclude>
+    <ClInclude Include="core\Decryptor.h">
+      <Filter>core</Filter>
+    </ClInclude>
+    <ClInclude Include="core\Encryptor.h">
+      <Filter>core</Filter>
+    </ClInclude>
+    <ClInclude Include="core\Error.h">
+      <Filter>core</Filter>
+    </ClInclude>
+    <ClInclude Include="core\FileFormat.h">
+      <Filter>core</Filter>
+    </ClInclude>
+    <ClInclude Include="core\FileSystem.h">
+      <Filter>core</Filter>
+    </ClInclude>
+    <ClInclude Include="core\KeyId.h">
+      <Filter>core</Filter>
+    </ClInclude>
+    <ClInclude Include="core\KeyStore.h">
+      <Filter>core</Filter>
+    </ClInclude>
+    <ClInclude Include="core\Metadata.h">
+      <Filter>core</Filter>
+    </ClInclude>
+    <ClInclude Include="core\Time.h">
+      <Filter>core</Filter>
+    </ClInclude>
+    <ClInclude Include="core\Utf8.h">
+      <Filter>core</Filter>
+    </ClInclude>
+    <ClInclude Include="platform\windows\WinError.h">
+      <Filter>platform\windows</Filter>
+    </ClInclude>
+    <ClInclude Include="platform\windows\WinHandles.h">
+      <Filter>platform\windows</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="app\main.cpp">
+      <Filter>app</Filter>
+    </ClCompile>
+    <ClCompile Include="bricks\cng\CngAesCbc.cpp">
+      <Filter>bricks\cng</Filter>
+    </ClCompile>
+    <ClCompile Include="bricks\cng\CngAesCbcHmac.cpp">
+      <Filter>bricks\cng</Filter>
+    </ClCompile>
+    <ClCompile Include="bricks\cng\CngCommon.cpp">
+      <Filter>bricks\cng</Filter>
+    </ClCompile>
+    <ClCompile Include="bricks\cng\CngRandom.cpp">
+      <Filter>bricks\cng</Filter>
+    </ClCompile>
+    <ClCompile Include="bricks\cng\CngRsa.cpp">
+      <Filter>bricks\cng</Filter>
+    </ClCompile>
+    <ClCompile Include="bricks\folderkeystore\FolderKeyStore.cpp">
+      <Filter>bricks\folderkeystore</Filter>
+    </ClCompile>
+    <ClCompile Include="bricks\store\StoreCodec.cpp">
+      <Filter>bricks\store</Filter>
+    </ClCompile>
+    <ClCompile Include="bricks\win32fs\Win32FileSystem.cpp">
+      <Filter>bricks\win32fs</Filter>
+    </ClCompile>
+    <ClCompile Include="bricks\lzma\LzmaCodec.cpp">
+      <Filter>bricks\lzma</Filter>
+    </ClCompile>
+    <ClCompile Include="bricks\zlib\DeflateCodec.cpp">
+      <Filter>bricks\zlib</Filter>
+    </ClCompile>
+    <ClCompile Include="core\Bytes.cpp">
+      <Filter>core</Filter>
+    </ClCompile>
+    <ClCompile Include="core\Components.cpp">
+      <Filter>core</Filter>
+    </ClCompile>
+    <ClCompile Include="core\Decryptor.cpp">
+      <Filter>core</Filter>
+    </ClCompile>
+    <ClCompile Include="core\Encryptor.cpp">
+      <Filter>core</Filter>
+    </ClCompile>
+    <ClCompile Include="core\Error.cpp">
+      <Filter>core</Filter>
+    </ClCompile>
+    <ClCompile Include="core\FileFormat.cpp">
+      <Filter>core</Filter>
+    </ClCompile>
+    <ClCompile Include="core\FileSystem.cpp">
+      <Filter>core</Filter>
+    </ClCompile>
+    <ClCompile Include="core\KeyId.cpp">
+      <Filter>core</Filter>
+    </ClCompile>
+    <ClCompile Include="core\Time.cpp">
+      <Filter>core</Filter>
+    </ClCompile>
+    <ClCompile Include="core\Utf8.cpp">
+      <Filter>core</Filter>
+    </ClCompile>
+    <ClCompile Include="platform\windows\WinError.cpp">
+      <Filter>platform\windows</Filter>
+    </ClCompile>
+  </ItemGroup>
+</Project>

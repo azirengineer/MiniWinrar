@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{6B1F2E10-1A2B-4C3D-8E4F-000000000003}</ProjectGuid>
+    <RootNamespace>MiniWinrar</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)'=='Debug'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='Release'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(MSBuildThisFileDirectory)..\MwrCompression.props" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <OutDir>$(SolutionDir)Bin\$(Platform)\$(Configuration)$(MwrOutSuffix)\</OutDir>
+    <IntDir>$(ProjectDir)Obj\$(Platform)\$(Configuration)$(MwrOutSuffix)\</IntDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <WarningLevel>Level4</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp14</LanguageStandard>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalIncludeDirectories>$(ProjectDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>_CONSOLE;NOMINMAX;WIN32_LEAN_AND_MEAN;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <AdditionalDependencies>bcrypt.lib;crypt32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Debug'">
+    <ClCompile>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+      <Optimization>Disabled</Optimization>
+      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Release'">
+    <ClCompile>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClInclude Include="bricks\cng\CngAesCbc.h" />
+    <ClInclude Include="bricks\cng\CngAesCbcHmac.h" />
+    <ClInclude Include="bricks\cng\CngCommon.h" />
+    <ClInclude Include="bricks\cng\CngRandom.h" />
+    <ClInclude Include="bricks\cng\CngRsa.h" />
+    <ClInclude Include="bricks\folderkeystore\FolderKeyStore.h" />
+    <ClInclude Include="bricks\store\StoreCodec.h" />
+    <ClInclude Include="bricks\win32fs\Win32FileSystem.h" />
+    <ClInclude Include="core\Bytes.h" />
+    <ClInclude Include="core\Components.h" />
+    <ClInclude Include="core\Compression.h" />
+    <ClInclude Include="core\Crypto.h" />
+    <ClInclude Include="core\Decryptor.h" />
+    <ClInclude Include="core\Encryptor.h" />
+    <ClInclude Include="core\Error.h" />
+    <ClInclude Include="core\FileFormat.h" />
+    <ClInclude Include="core\FileSystem.h" />
+    <ClInclude Include="core\KeyId.h" />
+    <ClInclude Include="core\KeyStore.h" />
+    <ClInclude Include="core\Metadata.h" />
+    <ClInclude Include="core\Time.h" />
+    <ClInclude Include="core\Utf8.h" />
+    <ClInclude Include="platform\windows\WinError.h" />
+    <ClInclude Include="platform\windows\WinHandles.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="app\main.cpp" />
+    <ClCompile Include="bricks\cng\CngAesCbc.cpp" />
+    <ClCompile Include="bricks\cng\CngAesCbcHmac.cpp" />
+    <ClCompile Include="bricks\cng\CngCommon.cpp" />
+    <ClCompile Include="bricks\cng\CngRandom.cpp" />
+    <ClCompile Include="bricks\cng\CngRsa.cpp" />
+    <ClCompile Include="bricks\folderkeystore\FolderKeyStore.cpp" />
+    <ClCompile Include="bricks\store\StoreCodec.cpp" />
+    <ClCompile Include="bricks\win32fs\Win32FileSystem.cpp" />
+    <ClCompile Include="core\Bytes.cpp" />
+    <ClCompile Include="core\Components.cpp" />
+    <ClCompile Include="core\Decryptor.cpp" />
+    <ClCompile Include="core\Encryptor.cpp" />
+    <ClCompile Include="core\Error.cpp" />
+    <ClCompile Include="core\FileFormat.cpp" />
+    <ClCompile Include="core\FileSystem.cpp" />
+    <ClCompile Include="core\KeyId.cpp" />
+    <ClCompile Include="core\Time.cpp" />
+    <ClCompile Include="core\Utf8.cpp" />
+    <ClCompile Include="platform\windows\WinError.cpp" />
+  </ItemGroup>
+  <!-- Compression bricks: built and linked only when selected in MwrCompression.props. -->
+  <ItemDefinitionGroup Condition="'$(MwrWithZlib)'=='1'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(SolutionDir)external\zlib-1.3.1;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(MwrWithLzma)'=='1'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(SolutionDir)external\lzma-25.01\C;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup Condition="'$(MwrWithZlib)'=='1'">
+    <ClInclude Include="bricks\zlib\DeflateCodec.h" />
+    <ClCompile Include="bricks\zlib\DeflateCodec.cpp" />
+    <ProjectReference Include="..\zlib\zlib.vcxproj">
+      <Project>{6B1F2E10-1A2B-4C3D-8E4F-000000000001}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup Condition="'$(MwrWithLzma)'=='1'">
+    <ClInclude Include="bricks\lzma\LzmaCodec.h" />
+    <ClCompile Include="bricks\lzma\LzmaCodec.cpp" />
+    <ProjectReference Include="..\lzma\lzma.vcxproj">
+      <Project>{6B1F2E10-1A2B-4C3D-8E4F-000000000005}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

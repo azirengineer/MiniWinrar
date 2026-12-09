@@ -1,0 +1,1139 @@
+# TASK LIFECYCLE ANALYSIS
+
+**Task ID:** [TASK-XXX]
+**Task Name:** [Task Name]
+**Version:** [Version]
+**Created Date:** [YYYY-MM-DD]
+**Last Updated:** [YYYY-MM-DD]
+**Task Owner:** [Owner / Chưa có thông tin]
+**Task Status:** [Not Started / In Progress / Blocked / Completed / Failed]
+**Overall Completion:** [Percentage / Chưa đủ dữ liệu để xác định]
+**Remaining Percentage:** [Percentage / Chưa đủ dữ liệu để xác định]
+**Output File:** `TASK_ANALYSIS.md`
+
+---
+
+## 1. Task Overview
+
+### 1.1. Task Information
+
+| Field | Value |
+| --- | --- |
+| Task ID | [TASK-XXX] |
+| Task Name | [Task Name] |
+| Task Type | [Task Type] |
+| Task Description | [Description] |
+| Business Domain | [Domain / Không áp dụng] |
+| Task Owner | [Owner / Chưa có thông tin] |
+| Priority | [Critical / High / Medium / Low / Chưa xác định] |
+| Current Status | [Task Status] |
+| Created Date | [YYYY-MM-DD / Chưa có thông tin] |
+| Last Updated | [YYYY-MM-DD / Chưa có thông tin] |
+| Target Completion Date | [Date / Chưa có thông tin] |
+
+### 1.2. Task Objectives
+
+| Objective ID | Objective | Expected Outcome | Success Criteria | Status |
+| --- | --- | --- | --- | --- |
+| OBJT-01 | [Objective] | [Expected Outcome] | [Measurable Criteria] | [Status] |
+
+### 1.3. Task Deliverables
+
+| Deliverable ID | Deliverable | Expected Format | Acceptance Criteria | Status | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| DEL-01 | [Deliverable] | [Format] | [Criteria] | [Status] | [Evidence / Chưa có thông tin] |
+
+### 1.4. Task Status Assessment
+
+- **Current Status:** [Status]
+- **Status Reason:** [Reason]
+- **Completion Conditions:** [Conditions]
+- **Outstanding Conditions:** [Conditions]
+- **Status Evidence:** [Evidence / Chưa xác minh]
+
+---
+
+## 2. Task Context
+
+### 2.1. Background
+
+[Task background and origin]
+
+### 2.2. Business Context
+
+[Business context and business value]
+
+### 2.3. Objectives
+
+[Detailed task objectives]
+
+### 2.4. Constraints
+
+| Constraint ID | Constraint Description | Impact | Related Components | Resolution Strategy | Status |
+| --- | --- | --- | --- | --- | --- |
+| CNS-01 | [Description] | [Impact] | [Component IDs] | [Strategy] | [Status] |
+
+### 2.5. Dependencies
+
+| Dependency ID | Dependency Description | Dependency Type | Related Component IDs | Blocking Status | Resolution Criteria | Status |
+| --- | --- | --- | --- | --- | --- | --- |
+| DEP-01 | [Description] | [Internal / External / Technical / Resource / Other] | [IDs] | [Blocking / Non-blocking] | [Criteria] | [Status] |
+
+### 2.6. Assumptions
+
+| Assumption ID | Assumption | Validation Method | Impact if Incorrect | Status | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| ASM-01 | [Assumption] | [Method] | [Impact] | [Unverified / Verified / Rejected] | [Evidence] |
+
+### 2.7. Unresolved Context
+
+| Item ID | Missing Information | Impact on Task | Required Clarification | Status |
+| --- | --- | --- | --- | --- |
+| UNC-01 | [Information] | [Impact] | [Clarification] | [Pending / Resolved] |
+
+---
+
+## 3. Requirement Analysis
+
+### 3.1. Functional Requirements
+
+| Requirement ID | Requirement Description | Expected Behavior | Acceptance Criteria | Related Object IDs | Priority | Status |
+| --- | --- | --- | --- | --- | --- | --- |
+| FR-01 | [Requirement] | [Behavior] | [Criteria] | [IDs] | [Priority] | [Status] |
+
+### 3.2. Non-Functional Requirements
+
+| Requirement ID | Requirement Description | Quality Attribute | Measurement Criteria | Target Value | Status |
+| --- | --- | --- | --- | --- | --- |
+| NFR-01 | [Requirement] | [Performance / Security / Reliability / Usability / Other] | [Criteria] | [Target] | [Status] |
+
+### 3.3. Acceptance Criteria
+
+| Acceptance ID | Acceptance Condition | Verification Method | Expected Result | Evidence Required | Status |
+| --- | --- | --- | --- | --- | --- |
+| ACC-01 | [Condition] | [Method] | [Result] | [Evidence] | [Pending / Passed / Failed / Blocked] |
+
+### 3.4. Unresolved Requirements
+
+| Requirement ID | Unresolved Requirement | Reason | Impact | Required Decision | Status |
+| --- | --- | --- | --- | --- | --- |
+| UR-01 | [Requirement] | [Reason] | [Impact] | [Decision] | [Pending / Resolved] |
+
+---
+
+## 4. Object Registry
+
+### 4.1. Object Inventory
+
+| Object ID | Object Name | Description | Current State | Desired State | Related Action IDs | Priority | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| OBJ-01 | [Name] | [Description] | [Current State] | [Desired State] | [ACT-XX] | [Priority] | [Status] |
+
+### 4.2. Object Details
+
+#### OBJ-01 — [Object Name]
+
+- **Description:** [Description]
+- **Current State:** [Current State]
+- **Desired State:** [Desired State]
+- **Gap Analysis:** [Difference between current and desired state]
+- **Expected Outcome:** [Expected Outcome]
+- **Related Requirements:** [Requirement IDs]
+- **Related Actions:** [Action IDs]
+- **Dependencies:** [Dependency IDs]
+- **Risks:** [Risk IDs]
+- **Object Weight:** [Weight within task / Chưa đủ dữ liệu để xác định]
+- **Object Progress:** [Percentage / Chưa đủ dữ liệu để xác định]
+- **Status:** [Status]
+
+### 4.3. Object Relationship Mapping
+
+| Relationship ID | Source Object ID | Target Object ID | Relationship Type | Description | Status |
+| --- | --- | --- | --- | --- | --- |
+| REL-01 | [OBJ-XX] | [OBJ-XX] | [Dependency / Composition / Association / Other] | [Description] | [Status] |
+
+---
+
+## 5. Action Registry
+
+### 5.1. Action Inventory
+
+| Action ID | Object ID | Action Name | Objective | Expected Result | Priority | Action Weight | Dependencies | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| ACT-01 | OBJ-01 | [Action] | [Objective] | [Result] | [Priority] | [Weight %] | [DEP-XX / None] | [Status] |
+
+### 5.2. Action Details
+
+#### ACT-01 — [Action Name]
+
+- **Related Object:** [OBJ-XX]
+- **Objective:** [Objective]
+- **Current Situation:** [Current Situation]
+- **Required Work:** [Specific Work]
+- **Implementation Approach:** [Approach]
+- **Expected Result:** [Result]
+- **Completion Criteria:** [Criteria]
+- **Priority:** [Critical / High / Medium / Low]
+- **Action Weight:** [Weight %]
+- **Dependencies:** [Dependency IDs / None]
+- **Blocking Conditions:** [Conditions / Không áp dụng]
+- **Related Checklist:** [CHK-XX]
+- **Related Checkpoints:** [CP-XX]
+- **Action Progress:** [Percentage / Chưa đủ dữ liệu để xác định]
+- **Status:** [Status]
+
+### 5.3. Action Dependency Mapping
+
+| Action ID | Depends On Action ID | Dependency Description | Blocking Condition | Resolution Criteria | Status |
+| --- | --- | --- | --- | --- | --- |
+| ACT-01 | ACT-02 | [Description] | [Condition] | [Criteria] | [Status] |
+
+---
+
+## 6. Execution Checklist
+
+### 6.1. Checklist Inventory
+
+| Checklist ID | Action ID | Task Description | Completion Criteria | Weight | Status | Evidence |
+| --- | --- | --- | --- | --- | --- | --- |
+| CHK-01 | ACT-01 | [Specific Task] | [Measurable Criteria] | [Weight %] | [Status] | [Evidence / Chưa có thông tin] |
+
+### 6.2. Checklist Details
+
+#### CHK-01 — [Task Description]
+
+- **Related Action:** [ACT-XX]
+- **Related Object:** [OBJ-XX]
+- **Work Description:** [Specific Work]
+- **Completion Criteria:** [Measurable Criteria]
+- **Expected Result:** [Expected Result]
+- **Actual Result:** [Actual Result / Chưa có thông tin]
+- **Weight:** [Weight %]
+- **Status:** [Not Started / In Progress / Blocked / Completed / Failed]
+- **Evidence:** [Evidence / Chưa có thông tin]
+- **Completion Date:** [Date / Chưa có thông tin]
+- **Blocker:** [Description / Không áp dụng]
+
+### 6.3. Checklist Weight Distribution
+
+| Checklist ID | Action ID | Weight | Completion Contribution | Status |
+| --- | --- | --- | --- | --- |
+| CHK-01 | ACT-01 | [Weight %] | [Weight if Completed, otherwise 0%] | [Status] |
+| **TOTAL** |  | **100%** | **[Calculated %]** |  |
+
+---
+
+## 7. Validation Checkpoints
+
+### 7.1. Checkpoint Inventory
+
+| Checkpoint ID | Object ID | Action ID | Validation Criteria | Expected Result | Actual Result | Evidence | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| CP-01 | OBJ-01 | ACT-01 | [Criteria] | [Expected] | [Actual / Chưa có thông tin] | [Evidence / Chưa có thông tin] | [Status] |
+
+### 7.2. Checkpoint Details
+
+#### CP-01 — [Checkpoint Name]
+
+- **Related Object:** [OBJ-XX]
+- **Related Action:** [ACT-XX]
+- **Validation Objective:** [Objective]
+- **Validation Criteria:** [Specific Criteria]
+- **Expected Result:** [Expected Result]
+- **Actual Result:** [Actual Result / Chưa có thông tin]
+- **Validation Method:** [Method]
+- **Evidence Required:** [Evidence]
+- **Evidence Obtained:** [Evidence / Chưa có thông tin]
+- **Validation Date:** [Date / Chưa có thông tin]
+- **Status:** [Pending / Passed / Failed / Blocked]
+- **Failure Description:** [Description / Không áp dụng]
+- **Corrective Action:** [ACT-XX / Chưa có thông tin / Không áp dụng]
+
+### 7.3. Checkpoint Summary
+
+| Checkpoint Status | Count |
+| --- | --- |
+| Pending | [Count] |
+| Passed | [Count] |
+| Failed | [Count] |
+| Blocked | [Count] |
+| Total | [Count] |
+
+### 7.4. Failed and Blocked Checkpoints
+
+| Checkpoint ID | Status | Issue Description | Impact | Corrective Action ID | Resolution Criteria |
+| --- | --- | --- | --- | --- | --- |
+| CP-XX | [Failed / Blocked] | [Description] | [Impact] | [ACT-XX] | [Criteria] |
+
+---
+
+## 8. Dependency Management
+
+### 8.1. Dependency Registry
+
+| Dependency ID | Description | Dependency Type | Source Component | Target Component | Blocking Status | Owner | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| DEP-01 | [Description] | [Type] | [ID] | [ID] | [Blocking / Non-blocking] | [Owner] | [Status] |
+
+### 8.2. Dependency Impact Analysis
+
+| Dependency ID | Impact if Unresolved | Affected Objects | Affected Actions | Schedule Impact | Resolution Plan |
+| --- | --- | --- | --- | --- | --- |
+| DEP-01 | [Impact] | [IDs] | [IDs] | [Impact / Chưa có thông tin] | [Plan] |
+
+### 8.3. Dependency Resolution Tracking
+
+| Dependency ID | Required Resolution | Resolution Criteria | Actual Resolution | Evidence | Status |
+| --- | --- | --- | --- | --- | --- |
+| DEP-01 | [Resolution] | [Criteria] | [Actual / Chưa có thông tin] | [Evidence] | [Status] |
+
+---
+
+## 9. Risk and Issue Management
+
+### 9.1. Risk Registry
+
+| Risk ID | Risk Description | Probability | Impact | Severity | Related Components | Mitigation Plan | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| RSK-01 | [Risk] | [Low / Medium / High / Unknown] | [Low / Medium / High / Unknown] | [Severity] | [IDs] | [Plan] | [Status] |
+
+### 9.2. Risk Assessment
+
+#### RSK-01 — [Risk Name]
+
+- **Description:** [Description]
+- **Cause:** [Cause / Chưa có thông tin]
+- **Probability:** [Probability]
+- **Impact:** [Impact]
+- **Severity:** [Severity]
+- **Affected Objects:** [OBJ-XX]
+- **Affected Actions:** [ACT-XX]
+- **Preventive Measures:** [Measures]
+- **Contingency Plan:** [Plan]
+- **Mitigation Owner:** [Owner / Chưa có thông tin]
+- **Status:** [Open / Monitoring / Mitigated / Closed / Accepted]
+- **Evidence:** [Evidence / Chưa có thông tin]
+
+### 9.3. Issue Registry
+
+| Issue ID | Issue Description | Root Cause | Impact | Related Components | Resolution Action ID | Status |
+| --- | --- | --- | --- | --- | --- | --- |
+| ISS-01 | [Description] | [Cause / Chưa có thông tin] | [Impact] | [IDs] | [ACT-XX] | [Open / In Progress / Resolved / Closed] |
+
+### 9.4. Blocker Registry
+
+| Blocker ID | Blocker Description | Blocking Component | Affected Actions | Required Resolution | Owner | Status |
+| --- | --- | --- | --- | --- | --- | --- |
+| BLK-01 | [Description] | [ID] | [ACT-XX] | [Resolution] | [Owner] | [Status] |
+
+---
+
+## 10. Progress Tracking
+
+### 10.1. Overall Task Progress
+
+| Metric | Value |
+| --- | --- |
+| Total Checklist Weight | 100% |
+| Completed Checklist Weight | [Calculated %] |
+| Completion Percentage | [Calculated % / Chưa đủ dữ liệu để xác định] |
+| Remaining Percentage | [Calculated % / Chưa đủ dữ liệu để xác định] |
+| Total Checklist Items | [Count] |
+| Completed Checklist Items | [Count] |
+| In Progress Checklist Items | [Count] |
+| Blocked Checklist Items | [Count] |
+| Failed Checklist Items | [Count] |
+| Task Status | [Status] |
+
+**Formula:**
+
+Completion Percentage = (Completed Checklist Weight / Total Checklist Weight) × 100
+
+Remaining Percentage = 100% - Completion Percentage
+
+### 10.2. Object Progress
+
+| Object ID | Object Name | Total Action Weight | Completed Action Weight | Object Progress | Status |
+| --- | --- | --- | --- | --- | --- |
+| OBJ-01 | [Name] | 100% | [Weight] | [Percentage] | [Status] |
+
+**Formula:**
+
+Object Progress = (Sum of Action Weights of Completed Actions / Total Action Weight) × 100
+
+### 10.3. Action Progress
+
+| Action ID | Action Name | Total Checklist Weight | Completed Checklist Weight | Action Progress | Status |
+| --- | --- | --- | --- | --- | --- |
+| ACT-01 | [Name] | 100% | [Weight] | [Percentage] | [Status] |
+
+**Formula:**
+
+Action Progress = (Completed Checklist Weight within Action / Total Checklist Weight within Action) × 100
+
+### 10.4. Checklist Progress
+
+| Status | Count | Weight Contribution |
+| --- | --- | --- |
+| Not Started | [Count] | [0%] |
+| In Progress | [Count] | [0%] |
+| Blocked | [Count] | [0%] |
+| Completed | [Count] | [Completed Weight] |
+| Failed | [Count] | [0%] |
+| Total | [Count] | 100% |
+
+### 10.5. Checkpoint Progress
+
+| Status | Count | Percentage |
+| --- | --- | --- |
+| Pending | [Count] | [Percentage] |
+| Passed | [Count] | [Percentage] |
+| Failed | [Count] | [Percentage] |
+| Blocked | [Count] | [Percentage] |
+| Total | [Count] | 100% |
+
+### 10.6. Remaining Work
+
+| Remaining ID | Related Object | Related Action | Outstanding Work | Reason | Priority | Required Completion Criteria |
+| --- | --- | --- | --- | --- | --- | --- |
+| REM-01 | OBJ-XX | ACT-XX | [Work] | [Reason] | [Priority] | [Criteria] |
+
+### 10.7. Progress Calculation Notes
+
+- **Calculation Method:** [Method]
+- **Weight Validation:** [Validated / Failed / Chưa xác minh]
+- **Calculation Date:** [Date]
+- **Calculation Evidence:** [Evidence / Chưa có thông tin]
+- **Unquantifiable Items:** [Items / Không áp dụng]
+- **Progress Limitations:** [Limitations / Không áp dụng]
+
+---
+
+## 11. Change Management
+
+### 11.1. Change Log
+
+| Change ID | Date | Component ID | Change Type | Previous Value | New Value | Reason | Evidence |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| CHG-01 | [Date] | [ID] | [Add / Update / Remove / Status Change / Weight Change] | [Previous] | [New] | [Reason] | [Evidence] |
+
+### 11.2. Scope Changes
+
+| Change ID | Scope Component | Original Scope | New Scope | Impact | Approval Status |
+| --- | --- | --- | --- | --- | --- |
+| CHG-XX | [Component] | [Original] | [New] | [Impact] | [Pending / Approved / Rejected] |
+
+### 11.3. Weight Changes
+
+| Change ID | Checklist ID | Previous Weight | New Weight | Reason | Recalculated Progress | Status |
+| --- | --- | --- | --- | --- | --- | --- |
+| CHG-XX | CHK-XX | [Weight] | [Weight] | [Reason] | [Percentage] | [Status] |
+
+### 11.4. ID Registry Changes
+
+| Change ID | Component Type | Component ID | Change Description | Reason | Status |
+| --- | --- | --- | --- | --- | --- |
+| CHG-XX | [Object / Action / Checklist / Checkpoint / Other] | [ID] | [Description] | [Reason] | [Status] |
+
+### 11.5. Data Preservation
+
+- **Previous Version:** [Version / Chưa có thông tin]
+- **Current Version:** [Version]
+- **Preserved IDs:** [IDs / All existing IDs]
+- **Modified Components:** [IDs / Không có]
+- **Removed Components:** [IDs / Không có]
+- **Unverified Changes:** [Changes / Không có]
+- **Data Integrity Status:** [Verified / Failed / Chưa xác minh]
+
+---
+
+## 12. Quality Assurance
+
+### 12.1. Structural Validation
+
+| Validation ID | Validation Criteria | Expected Result | Actual Result | Evidence | Status |
+| --- | --- | --- | --- | --- | --- |
+| VAL-01 | All mandatory sections exist | All 13 sections present | [Result] | [Evidence] | [Pending / Passed / Failed / Blocked] |
+
+### 12.2. ID Validation
+
+| Validation ID | Validation Criteria | Expected Result | Actual Result | Evidence | Status |
+| --- | --- | --- | --- | --- | --- |
+| VAL-02 | Object, Action, Checklist and Checkpoint IDs are unique | No duplicated IDs | [Result] | [Evidence] | [Status] |
+
+### 12.3. Relationship Validation
+
+| Validation ID | Validation Criteria | Expected Result | Actual Result | Evidence | Status |
+| --- | --- | --- | --- | --- | --- |
+| VAL-03 | Every Action is linked to at least one Object | All Actions have valid Object references | [Result] | [Evidence] | [Status] |
+
+### 12.4. Progress Calculation Validation
+
+| Validation ID | Validation Criteria | Expected Result | Actual Result | Evidence | Status |
+| --- | --- | --- | --- | --- | --- |
+| VAL-04 | Checklist weights total 100% | Exactly 100% | [Result] | [Evidence] | [Status] |
+
+### 12.5. Evidence Validation
+
+| Validation ID | Validation Criteria | Expected Result | Actual Result | Evidence | Status |
+| --- | --- | --- | --- | --- | --- |
+| VAL-05 | Completed Checklist Items have supporting evidence | Every Completed item has valid evidence | [Result] | [Evidence] | [Status] |
+
+### 12.6. Final Acceptance Validation
+
+| Validation ID | Validation Criteria | Expected Result | Actual Result | Evidence | Status |
+| --- | --- | --- | --- | --- | --- |
+| VAL-06 | All mandatory Checkpoints have Passed status | All mandatory Checkpoints Passed | [Result] | [Evidence] | [Status] |
+
+### 12.7. Quality Validation Summary
+
+| Validation Category | Total | Passed | Failed | Pending | Blocked |
+| --- | --- | --- | --- | --- | --- |
+| Structural | [Count] | [Count] | [Count] | [Count] | [Count] |
+| ID | [Count] | [Count] | [Count] | [Count] | [Count] |
+| Relationship | [Count] | [Count] | [Count] | [Count] | [Count] |
+| Progress | [Count] | [Count] | [Count] | [Count] | [Count] |
+| Evidence | [Count] | [Count] | [Count] | [Count] | [Count] |
+| Acceptance | [Count] | [Count] | [Count] | [Count] | [Count] |
+
+---
+
+## 13. Task Closure
+
+### 13.1. Final Task Status
+
+| Field | Value |
+| --- | --- |
+| Final Task Status | [Status] |
+| Completion Percentage | [Percentage] |
+| Remaining Percentage | [Percentage] |
+| Closure Date | [Date / Chưa có thông tin] |
+| Closure Evidence | [Evidence / Chưa có thông tin] |
+| Final Validation Result | [Passed / Failed / Pending / Blocked] |
+
+### 13.2. Completed Deliverables
+
+| Deliverable ID | Deliverable Name | Acceptance Criteria | Evidence | Status |
+| --- | --- | --- | --- | --- |
+| DEL-01 | [Name] | [Criteria] | [Evidence] | [Status] |
+
+### 13.3. Outstanding Items
+
+| Item ID | Description | Related Components | Impact | Next Action | Status |
+| --- | --- | --- | --- | --- | --- |
+| REM-XX | [Description] | [IDs] | [Impact] | [Action] | [Status] |
+
+### 13.4. Unresolved Issues
+
+| Issue ID | Description | Impact | Owner | Resolution Plan | Status |
+| --- | --- | --- | --- | --- | --- |
+| ISS-XX | [Description] | [Impact] | [Owner] | [Plan] | [Status] |
+
+### 13.5. Closure Criteria
+
+| Closure ID | Closure Condition | Expected Result | Actual Result | Evidence | Status |
+| --- | --- | --- | --- | --- | --- |
+| CLO-01 | All mandatory Checklist Items completed | 100% Checklist completion | [Result] | [Evidence] | [Status] |
+| CLO-02 | All mandatory Checkpoints passed | All mandatory validations passed | [Result] | [Evidence] | [Status] |
+| CLO-03 | No unresolved critical blockers | No critical blockers | [Result] | [Evidence] | [Status] |
+| CLO-04 | All required deliverables accepted | All required deliverables accepted | [Result] | [Evidence] | [Status] |
+| CLO-05 | Data integrity verified | All IDs and relationships preserved | [Result] | [Evidence] | [Status] |
+
+### 13.6. Final Closure Assessment
+
+- **Closure Decision:** [Approved / Rejected / Pending]
+- **Closure Reason:** [Reason]
+- **Outstanding Conditions:** [Conditions / Không có]
+- **Final Evidence:** [Evidence / Chưa có thông tin]
+- **Final Approval:** [Approver / Chưa có thông tin]
+- **Final Status Confirmation:** [Confirmed / Unverified]
+
+---
+
+**END OF TASK LIFECYCLE ANALYSIS**
+
+---
+
+<!-- Companion governance rules follow. These are operating rules, not additional sections of the 13-section task report template. -->
+
+# ADDITIONAL RULES — UNIVERSAL TASK LIFECYCLE MANAGEMENT
+
+## 13. OUTPUT TEMPLATE ENFORCEMENT
+
+### 13.1. Mandatory Template
+
+- Sử dụng duy nhất cấu trúc `TASK LIFECYCLE ANALYSIS` được định nghĩa trong MASTER OUTPUT TEMPLATE.
+- Tất cả báo cáo phải có đủ 13 section theo đúng thứ tự.
+- Không tự tạo template khác cho task đơn giản, task phức tạp, task kỹ thuật hoặc task phi kỹ thuật.
+- Không được bỏ section chỉ vì không có dữ liệu.
+- Không được đổi tên, gộp, tách hoặc di chuyển section.
+- Không được thay đổi cấp độ heading.
+- Chỉ được thay đổi nội dung và số lượng bản ghi bên trong các section.
+- Các bảng phải giữ nguyên tên cột và thứ tự cột đã định nghĩa.
+- Khi không có dữ liệu, sử dụng giá trị mặc định trong Data Missing Rules.
+- Khi section không phù hợp với task, ghi `Không áp dụng`.
+- Khi section phù hợp nhưng chưa được cung cấp dữ liệu, ghi `Chưa có thông tin`.
+
+### 13.2. Template Version Control
+
+- Template Version hiện tại: `1.0`.
+- Không tự ý thay đổi Template Version.
+- Mọi thay đổi về cấu trúc phải được người dùng chấp thuận.
+- Khi Template được nâng cấp, phải ghi nhận phiên bản mới và lý do thay đổi.
+- Các báo cáo đã tạo trước đó phải giữ nguyên cấu trúc theo phiên bản tương ứng, trừ khi người dùng yêu cầu migration.
+
+## 14. OBJECT, ACTION AND CHECKLIST RELATIONSHIP RULES
+
+### 14.1. Object Management
+
+- Mỗi Object đại diện cho một đối tượng, thành phần, kết quả hoặc trạng thái cần thay đổi hoặc quản lý.
+- Mỗi Object phải có Current State và Desired State.
+- Mỗi Object phải có ít nhất một Action liên kết nếu Object cần thực hiện thay đổi.
+- Không tạo Object trùng lặp về bản chất.
+- Mỗi Object có thể liên kết với nhiều Action.
+- Một Action chỉ được gán một Object chính trong Action Registry.
+- Nếu một Action tác động đến nhiều Object, Object chính phải được xác định và các Object liên quan phải được ghi nhận riêng trong phần Relationship Mapping.
+- Không xóa Object đã tồn tại nếu chưa có yêu cầu hợp lệ và Change Log tương ứng.
+
+### 14.2. Action Management
+
+- Mỗi Action phải liên kết với ít nhất một Object.
+- Mỗi Action phải có Objective, Expected Result và Completion Criteria.
+- Mỗi Action phải được phân rã thành một hoặc nhiều Checklist Item.
+- Không tạo Action chỉ có mô tả chung chung.
+- Mỗi Action phải có Priority và Action Weight.
+- Action Weight của tất cả Action thuộc cùng một Object phải có tổng bằng 100%.
+- Action Weight phản ánh khối lượng tương đối của Action trong Object.
+- Khi bổ sung, xóa hoặc thay đổi Action, phải phân bổ lại Action Weight và ghi nhận Change Log.
+
+### 14.3. Checklist Management
+
+- Mỗi Checklist Item phải liên kết với đúng một Action chính.
+- Mỗi Checklist Item phải có Completion Criteria có thể xác minh.
+- Mỗi Checklist Item phải có Weight.
+- Tổng Weight của toàn bộ Checklist Item trong Task phải bằng 100%.
+- Không mặc định tất cả Checklist Item có trọng số bằng nhau.
+- Weight phải phản ánh khối lượng công việc thực tế.
+- Một Checklist Item chỉ được đánh dấu Completed khi đáp ứng Completion Criteria và có Evidence phù hợp.
+- In Progress, Blocked và Failed không được tính vào Completion Percentage.
+- Không gộp nhiều công việc độc lập thành một Checklist Item.
+- Không tạo Checklist Item chỉ để làm tăng số lượng công việc.
+
+### 14.4. Action Completion Rule
+
+Một Action chỉ được xác định Completed khi:
+
+1. Tất cả Checklist Item thuộc Action đã Completed.
+2. Tất cả Completion Criteria của Action đã được đáp ứng.
+3. Evidence cần thiết đã được ghi nhận.
+4. Không còn công việc bắt buộc thuộc Action chưa hoàn thành.
+
+Nếu một trong các điều kiện trên chưa đáp ứng, không được tự động đánh dấu Action Completed.
+
+## 15. WEIGHT DISTRIBUTION AND PROGRESS CALCULATION
+
+### 15.1. Global Checklist Weight
+
+- Tổng trọng số của toàn bộ Checklist Item trong Task phải bằng 100%.
+- Trọng số phản ánh khối lượng công việc tương đối.
+- Trọng số không được tự động chia đều.
+- Khi chưa đủ thông tin để phân bổ trọng số có căn cứ, phải ghi nhận `Chưa đủ dữ liệu để xác định`.
+- Không được tự tạo trọng số như thể đó là dữ liệu đã xác nhận.
+- Không được công bố Completion Percentage chính thức nếu tổng trọng số chưa hợp lệ.
+
+### 15.2. Action Weight
+
+- Mỗi Object có một tập hợp Action liên kết.
+- Tổng Action Weight của tất cả Action thuộc cùng một Object phải bằng 100%.
+- Action Weight được sử dụng để tính Object Progress.
+- Action Weight không thay thế Checklist Weight.
+- Không cộng trực tiếp Action Weight vào Global Checklist Weight.
+
+### 15.3. Object Weight
+
+- Mỗi Object có thể có Object Weight nếu cần tính tiến độ tổng hợp theo Object.
+- Tổng Object Weight của tất cả Object được tính trong Task phải bằng 100%.
+- Object Weight phải được phân bổ dựa trên khối lượng hoặc tầm quan trọng thực tế.
+- Không tự động mặc định Object Weight bằng nhau.
+- Object Weight không thay thế Action Weight hoặc Checklist Weight.
+
+### 15.4. Progress Formula
+
+Global Completion Percentage:
+
+`(Sum of weights of Completed Checklist Items / Total Checklist Weight) × 100`
+
+Remaining Percentage:
+
+`100% - Global Completion Percentage`
+
+Action Progress:
+
+`(Sum of Completed Checklist Weights within Action / Total Checklist Weights within Action) × 100`
+
+Object Progress:
+
+`(Sum of Action Weights of Completed Actions / Total Action Weight within Object) × 100`
+
+Weighted Object Progress:
+
+`Sum of (Object Weight × Object Progress) / 100`
+
+### 15.5. Calculation Rules
+
+- Chỉ Checklist Item có trạng thái Completed và Evidence hợp lệ mới được tính trọng số hoàn thành.
+- In Progress có đóng góp 0%.
+- Blocked có đóng góp 0%.
+- Failed có đóng góp 0%.
+- Not Started có đóng góp 0%.
+- Không tính phần trăm hoàn thành dựa trên số lượng Checklist Item đơn thuần.
+- Không tính phần trăm dựa trên mức độ cảm nhận.
+- Không tự phân bổ phần trăm hoàn thành cho công việc đang thực hiện.
+- Khi có thay đổi Weight, phải tính lại tất cả cấp độ tiến độ liên quan.
+- Phải giữ độ chính xác trong tính toán trước khi làm tròn kết quả hiển thị.
+- Remaining Percentage phải được tính từ Completion Percentage, không ước lượng độc lập.
+
+### 15.6. Insufficient Weight Data
+
+Nếu chưa đủ dữ liệu:
+
+- Không tự đặt trọng số.
+- Không tự tính Completion Percentage.
+- Ghi `Chưa đủ dữ liệu để xác định`.
+- Liệt kê những Checklist Item chưa có Weight.
+- Nêu rõ dữ liệu cần bổ sung.
+- Không được sử dụng giá trị giả định trong báo cáo chính thức.
+
+## 16. OBJECT AND ACTION PROGRESS AGGREGATION
+
+### 16.1. Action Progress
+
+Action Progress được tính từ trọng số Checklist Item thuộc Action đó.
+
+Ví dụ:
+
+| Checklist ID | Weight | Status | Contribution |
+| --- | --- | --- | --- |
+| CHK-01 | 30% | Completed | 30% |
+| CHK-02 | 50% | In Progress | 0% |
+| CHK-03 | 20% | Not Started | 0% |
+| Total | 100% |  | 30% |
+
+Action Progress = 30%.
+
+### 16.2. Object Progress
+
+Object Progress phải sử dụng Action Weight.
+
+Ví dụ:
+
+| Action ID | Action Weight | Action Status | Contribution |
+| --- | --- | --- | --- |
+| ACT-01 | 40% | Completed | 40% |
+| ACT-02 | 35% | In Progress | 0% |
+| ACT-03 | 25% | Completed | 25% |
+| Total | 100% |  | 65% |
+
+Object Progress = 65%.
+
+### 16.3. Task Progress
+
+- Global Task Progress được tính trực tiếp từ Global Checklist Weight.
+- Object Progress và Action Progress là các chỉ số theo dõi cấp thành phần.
+- Không cộng các phần trăm ở nhiều cấp độ với nhau.
+- Không sử dụng trung bình cộng Object Progress để thay thế Global Task Progress.
+- Nếu có Object Weight, Weighted Object Progress có thể được sử dụng làm chỉ số đối chiếu.
+- Global Checklist Progress là chỉ số chính thức của Completion Percentage.
+
+## 17. CHECKPOINT VALIDATION RULES
+
+### 17.1. Validation Independence
+
+- Checklist Completion và Checkpoint Validation là hai hoạt động riêng biệt.
+- Checklist Completed không đồng nghĩa với Checkpoint Passed.
+- Checkpoint chỉ được đánh dấu Passed khi điều kiện xác minh thực tế đã đạt.
+- Evidence phải phù hợp với Validation Criteria.
+- Evidence không rõ nguồn gốc hoặc không thể xác minh không được sử dụng để xác nhận Passed.
+
+### 17.2. Checkpoint Result
+
+Mỗi Checkpoint phải có:
+
+1. Validation Objective.
+2. Validation Criteria.
+3. Expected Result.
+4. Actual Result.
+5. Validation Method.
+6. Evidence Required.
+7. Evidence Obtained.
+8. Validation Status.
+9. Corrective Action nếu Failed.
+
+### 17.3. Checkpoint Status Rules
+
+- Pending: Chưa thực hiện xác minh.
+- Passed: Đã xác minh và đáp ứng toàn bộ tiêu chí.
+- Failed: Đã xác minh nhưng không đáp ứng tiêu chí.
+- Blocked: Không thể xác minh vì thiếu phụ thuộc hoặc có trở ngại.
+
+### 17.4. Failed Checkpoint
+
+Khi Checkpoint Failed:
+
+- Giữ nguyên Checkpoint ID.
+- Ghi nhận Actual Result.
+- Mô tả rõ Failure Description.
+- Tạo hoặc liên kết Action khắc phục.
+- Xác định Completion Criteria cho việc khắc phục.
+- Không xóa kết quả Failed trước đó.
+- Khi kiểm tra lại, cập nhật lịch sử và Evidence mới.
+- Chỉ chuyển sang Passed khi có bằng chứng xác nhận đạt yêu cầu.
+
+### 17.5. Mandatory Checkpoints
+
+- Checkpoint bắt buộc phải được xác định rõ.
+- Không được bỏ qua Mandatory Checkpoint khi đóng Task.
+- Checkpoint Pending, Failed hoặc Blocked không được xem là Passed.
+- Task không thể Completed nếu còn Mandatory Checkpoint chưa Passed.
+
+## 18. EVIDENCE AND TRACEABILITY MANAGEMENT
+
+### 18.1. Evidence Requirements
+
+Evidence phải có khả năng chứng minh một kết quả cụ thể.
+
+Evidence có thể bao gồm:
+
+- Tài liệu đã được xác nhận.
+- Báo cáo kiểm thử.
+- Kết quả thực thi.
+- Log.
+- Screenshot.
+- Biên bản nghiệm thu.
+- Kết quả đo lường.
+- Đường dẫn đến tài nguyên đã xác minh.
+- Các bằng chứng phù hợp khác.
+
+### 18.2. Evidence Integrity
+
+- Không tạo Evidence giả.
+- Không mô tả một hoạt động đã thực hiện nếu chưa có căn cứ.
+- Không sử dụng Expected Result làm bằng chứng của Actual Result.
+- Không coi mô tả của AI là bằng chứng thực thi.
+- Không tự tạo đường dẫn hoặc tài liệu chưa tồn tại.
+- Evidence chưa được xác minh phải ghi `Chưa xác minh`.
+- Evidence không được cung cấp phải ghi `Chưa có thông tin`.
+
+### 18.3. Evidence Traceability
+
+Mỗi Evidence phải có thể truy xuất đến thành phần liên quan.
+
+Quan hệ truy xuất:
+
+`Object → Action → Checklist → Evidence`
+
+`Object → Action → Checkpoint → Evidence`
+
+`Requirement → Object → Action → Checklist / Checkpoint`
+
+Nếu Evidence hỗ trợ nhiều thành phần, phải ghi rõ tất cả các liên kết tương ứng.
+
+## 19. DEPENDENCY MANAGEMENT RULES
+
+### 19.1. Dependency Identification
+
+- Mỗi Dependency phải có ID duy nhất theo định dạng `DEP-XX`.
+- Phân loại Dependency thành Internal, External, Technical, Resource hoặc Other.
+- Xác định rõ Source Component và Target Component.
+- Ghi nhận Dependency có Blocking hoặc Non-blocking.
+- Không tự kết luận một Dependency đã được giải quyết nếu chưa có bằng chứng.
+
+### 19.2. Dependency Impact
+
+Mỗi Dependency phải xác định:
+
+- Thành phần bị ảnh hưởng.
+- Action bị ảnh hưởng.
+- Điều kiện gây Blocked.
+- Mức độ ảnh hưởng.
+- Resolution Criteria.
+- Người hoặc bộ phận chịu trách nhiệm nếu có thông tin.
+
+### 19.3. Dependency Resolution
+
+- Dependency chỉ được đánh dấu Resolved khi Resolution Criteria đã đạt.
+- Dependency đang chờ xử lý phải được giữ lại trong Registry.
+- Dependency Blocked phải được phản ánh vào các Action liên quan.
+- Khi Dependency được giải quyết, cập nhật trạng thái của các thành phần bị ảnh hưởng dựa trên bằng chứng mới.
+- Không tự động đánh dấu Action Completed sau khi Dependency được giải quyết.
+
+## 20. RISK AND ISSUE MANAGEMENT RULES
+
+### 20.1. Risk Management
+
+- Mỗi Risk phải có ID duy nhất theo định dạng `RSK-XX`.
+- Risk là một sự kiện hoặc điều kiện chưa chắc chắn có khả năng ảnh hưởng đến Task.
+- Phân biệt Risk với Issue.
+- Risk phải có Probability, Impact và Mitigation Plan.
+- Không tự xác định Probability như dữ liệu đã được xác nhận nếu chưa có cơ sở.
+- Nếu thiếu dữ liệu, ghi `Chưa đủ dữ liệu để xác định`.
+
+### 20.2. Issue Management
+
+- Mỗi Issue phải có ID duy nhất theo định dạng `ISS-XX`.
+- Issue là vấn đề đã thực sự xảy ra.
+- Mỗi Issue phải có Description, Impact và Resolution Plan.
+- Issue quan trọng phải được liên kết với Action khắc phục.
+- Không đánh dấu Resolved nếu chưa có bằng chứng giải quyết.
+
+### 20.3. Blocker Management
+
+- Mỗi Blocker phải có ID duy nhất theo định dạng `BLK-XX`.
+- Blocker phải liên kết với Action hoặc Dependency bị ảnh hưởng.
+- Phải có Required Resolution và Resolution Criteria.
+- Action bị chặn phải có trạng thái Blocked.
+- Không được bỏ qua Blocker khi tính trạng thái Task.
+
+## 21. CHANGE MANAGEMENT AND DATA PRESERVATION
+
+### 21.1. ID Preservation
+
+- ID đã được tạo phải được giữ nguyên trong các lần cập nhật.
+- Không cấp lại ID cho Object, Action, Checklist hoặc Checkpoint đã tồn tại.
+- Không sử dụng lại ID đã bị loại bỏ.
+- ID mới phải tiếp tục theo thứ tự định danh hiện có.
+- Khi không xác định được ID lịch sử, phải ghi nhận tình trạng thay vì tự tạo ID trùng lặp.
+
+### 21.2. Data Preservation
+
+- Không xóa dữ liệu đã xác nhận.
+- Không ghi đè dữ liệu lịch sử mà không ghi nhận Change Log.
+- Không chuyển dữ liệu chưa xác minh thành dữ liệu đã xác nhận.
+- Không thay đổi trạng thái khi không có bằng chứng hoặc thông tin cập nhật.
+- Giữ nguyên lịch sử các Checkpoint Failed, Action Failed và Issue đã xảy ra.
+- Không xóa các thành phần đã Completed chỉ vì chúng không còn nằm trong phạm vi mới.
+- Khi một thành phần bị loại bỏ, phải ghi nhận lý do và trạng thái loại bỏ.
+
+### 21.3. Change Log
+
+Mọi thay đổi quan trọng phải được ghi nhận bằng Change ID theo định dạng `CHG-XX`.
+
+Các thay đổi cần ghi nhận:
+
+- Tạo Object, Action, Checklist hoặc Checkpoint.
+- Thay đổi nội dung.
+- Thay đổi trạng thái.
+- Thay đổi trọng số.
+- Thay đổi Scope.
+- Thay đổi Dependency.
+- Thay đổi Completion Criteria.
+- Thay đổi Validation Criteria.
+- Loại bỏ thành phần.
+- Điều chỉnh Task Status.
+
+### 21.4. Conflicting Information
+
+Khi dữ liệu cũ và dữ liệu mới mâu thuẫn:
+
+1. Giữ nguyên dữ liệu cũ đã xác nhận.
+2. Ghi nhận dữ liệu mới.
+3. Xác định nguồn và thời điểm của từng dữ liệu.
+4. Xác định thông tin nào đã được xác minh.
+5. Không tự lựa chọn dữ liệu nếu chưa đủ căn cứ.
+6. Ghi nhận xung đột trong Change Log hoặc Issue Registry.
+7. Yêu cầu làm rõ khi cần thiết.
+
+### 21.5. Version Management
+
+Mỗi lần cập nhật phải duy trì Version và Last Updated.
+
+- Không tự tăng Version nếu không có thay đổi thực tế.
+- Không thay đổi lịch sử Created Date.
+- Không xóa các phiên bản đã xác nhận.
+- Các thay đổi cấu trúc phải tuân thủ Template Version Control.
+- Các thay đổi dữ liệu phải được phản ánh trong Change Log.
+
+## 22. TASK STATUS GOVERNANCE
+
+### 22.1. Not Started
+
+Sử dụng khi Task chưa bắt đầu thực hiện.
+
+### 22.2. In Progress
+
+Sử dụng khi Task đang được thực hiện và chưa thỏa mãn toàn bộ điều kiện hoàn thành.
+
+### 22.3. Blocked
+
+Sử dụng khi Task không thể tiếp tục thực hiện các công việc thiết yếu do Blocker hoặc Dependency chưa được giải quyết.
+
+### 22.4. Completed
+
+Chỉ sử dụng khi:
+
+- Tất cả Checklist Item bắt buộc đã Completed.
+- Global Checklist Completion đạt 100%.
+- Tất cả Mandatory Checkpoint đã Passed.
+- Tất cả Deliverable bắt buộc đã được chấp nhận.
+- Không còn Critical Blocker chưa giải quyết.
+- Tất cả Closure Criteria bắt buộc đã đạt.
+- Có Evidence phù hợp.
+- Data Integrity đã được xác minh.
+
+### 22.5. Failed
+
+Sử dụng khi Task không thể đạt mục tiêu đã xác định hoặc đã được kết luận không thể hoàn thành theo các điều kiện được chấp thuận.
+
+Không sử dụng Failed chỉ vì Task đang chậm tiến độ hoặc có một Checkpoint Failed nhưng vẫn còn khả năng khắc phục.
+
+### 22.6. Status Priority
+
+- Completed không được suy ra từ Completion Percentage đơn thuần.
+- In Progress không được đồng nhất với Completed.
+- Blocked phải phản ánh trở ngại thực tế.
+- Failed phải có căn cứ.
+- Khi chưa đủ dữ liệu để xác định trạng thái, không tự tạo kết luận.
+- Task Status phải phản ánh tình trạng thực tế và điều kiện nghiệm thu.
+
+## 23. DATA MISSING AND UNCERTAINTY RULES
+
+Sử dụng thống nhất:
+
+- `Chưa có thông tin`: Dữ liệu chưa được cung cấp.
+- `Không áp dụng`: Trường dữ liệu không phù hợp với Task.
+- `Chưa đủ dữ liệu để xác định`: Chưa đủ cơ sở để tính toán hoặc kết luận.
+- `Chưa xác minh`: Dữ liệu đã có nhưng chưa được kiểm chứng.
+
+Quy định:
+
+- Không thay thế các giá trị này bằng dữ liệu suy đoán.
+- Không tự tạo thông tin người phụ trách, thời gian, bằng chứng hoặc kết quả.
+- Không tự đặt trạng thái Completed hoặc Passed.
+- Không tự đặt Weight nếu chưa có cơ sở.
+- Không sử dụng 0% thay cho dữ liệu chưa xác định.
+- Chỉ sử dụng 0% khi dữ liệu đầy đủ và kết quả tính toán thực sự bằng 0%.
+- Phải phân biệt giá trị bằng 0 với dữ liệu chưa có.
+
+## 24. OUTPUT CONTINUITY AND CONTENT PRESERVATION
+
+### 24.1. Output Segmentation
+
+Khi nội dung vượt quá giới hạn output token:
+
+- Chia nội dung thành nhiều phần tuần tự.
+- Sử dụng tên phần theo định dạng `PART 1/N`, `PART 2/N`, ..., `PART N/N`.
+- Không tự ý cắt bỏ nội dung để giảm độ dài.
+- Không tóm tắt hoặc diễn giải lại nội dung gốc.
+- Không thay đổi thứ tự nội dung.
+- Không thay đổi ID, dữ liệu, công thức hoặc cấu trúc Markdown.
+- Mỗi phần phải kết thúc tại ranh giới nội dung phù hợp.
+- Không cắt giữa một bảng, một dòng dữ liệu hoặc một thành phần Markdown nếu có thể tránh được.
+- Nếu bắt buộc chia giữa một cấu trúc, phải bảo đảm khả năng nối lại mà không làm thay đổi nội dung.
+
+### 24.2. Continuation Protocol
+
+Khi người dùng yêu cầu `Tiếp tục`:
+
+1. Xác định Part gần nhất đã xuất.
+2. Xác định vị trí cuối cùng đã xuất.
+3. Tiếp tục từ nội dung ngay sau vị trí đó.
+4. Không xuất lại nội dung của Part trước.
+5. Không bỏ qua nội dung nằm giữa hai Part.
+6. Không tự tạo phiên bản mới của nội dung đã xuất.
+7. Không thay đổi nội dung gốc trong quá trình tiếp tục.
+8. Giữ nguyên thứ tự và định danh.
+9. Chỉ kết thúc khi toàn bộ nội dung đã được xuất.
+
+### 24.3. Content Integrity
+
+- Nội dung gốc phải được coi là nguồn chuẩn bất biến trong quá trình phân đoạn.
+- Việc phân đoạn chỉ thay đổi cách phân phối nội dung, không thay đổi nội dung.
+- Không tự ý sửa lỗi, viết lại, tối ưu hoặc chuẩn hóa nội dung gốc trong lúc tiếp tục xuất.
+- Mọi yêu cầu chỉnh sửa nội dung phải được xem là một thay đổi riêng.
+- Không được tuyên bố bảo toàn 100% nếu không có khả năng đối chiếu với nguồn chuẩn.
+- Khi không còn đủ ngữ cảnh để xác định chính xác vị trí tiếp tục, phải yêu cầu người dùng cung cấp lại phần cuối hoặc nguồn chuẩn.
+- Nếu sử dụng file gốc làm nguồn chuẩn, phải duy trì nội dung file và chỉ xuất các đoạn chưa được phân phối.
+
+### 24.4. Part Completion Tracking
+
+Mỗi lần xuất phải xác định:
+
+- Current Part.
+- Total Parts nếu đã xác định được.
+- Starting Section.
+- Ending Section.
+- Continuation Position.
+- Remaining Content Status.
+
+Không được xác nhận toàn bộ output đã hoàn thành khi vẫn còn Part chưa xuất.
+
+### 24.5. Final Output Confirmation
+
+Chỉ xác nhận hoàn thành khi:
+
+- Tất cả Part đã được xuất.
+- Không có nội dung bị bỏ sót.
+- Không có nội dung bị lặp ngoài các phần cần thiết để nối cấu trúc.
+- Thứ tự nội dung được bảo toàn.
+- Các section và bảng được hoàn chỉnh.
+- Không có thay đổi nội dung ngoài yêu cầu.
+
+## 25. PRE-OUTPUT VALIDATION GATE
+
+Trước khi xuất bất kỳ báo cáo chính thức nào, phải xác minh:
+
+1. Đã sử dụng đúng MASTER OUTPUT TEMPLATE.
+2. Đủ 13 section.
+3. Tên và thứ tự section chính xác.
+4. Không có heading sai cấp.
+5. Object ID không trùng lặp.
+6. Action ID không trùng lặp.
+7. Checklist ID không trùng lặp.
+8. Checkpoint ID không trùng lặp.
+9. Tất cả Action liên kết với Object hợp lệ.
+10. Tất cả Checklist liên kết với Action hợp lệ.
+11. Tất cả Checkpoint liên kết với Object và Action hợp lệ.
+12. Tất cả Action có Checklist Item.
+13. Tất cả Checklist Item có Completion Criteria.
+14. Tất cả Checkpoint có Validation Criteria.
+15. Trọng số Checklist hợp lệ và tổng bằng 100% khi đủ dữ liệu.
+16. Action Weight hợp lệ và tổng bằng 100% trong từng Object khi đủ dữ liệu.
+17. Object Weight hợp lệ nếu sử dụng.
+18. Công thức tiến độ được áp dụng chính xác.
+19. Checklist Status và Checkpoint Status không bị nhầm lẫn.
+20. Evidence được phân biệt với Expected Result và Actual Result.
+21. Dependency được liên kết chính xác.
+22. Risk, Issue và Blocker được phân loại đúng.
+23. Change Log được cập nhật khi có thay đổi.
+24. Không có dữ liệu giả định được trình bày như dữ liệu đã xác nhận.
+25. Task Status đáp ứng đúng điều kiện.
+26. Output Continuity được bảo toàn nếu nội dung chia thành nhiều phần.
+27. Markdown tương thích GitHub Flavored Markdown.
+
+Nếu phát hiện sai lệch:
+
+- Không được tự động xác nhận báo cáo hợp lệ.
+- Ghi nhận sai lệch.
+- Điều chỉnh những nội dung có đủ căn cứ.
+- Giữ nguyên những dữ liệu chưa được xác minh.
+- Chỉ xác nhận các kiểm tra thực sự đã được thực hiện.
+
+## 26. FINAL OUTPUT REQUIREMENTS
+
+- File mặc định: `TASK_ANALYSIS.md`.
+- Định dạng duy nhất: Markdown (`.md`).
+- Chuẩn cú pháp: GitHub Flavored Markdown.
+- Cấu trúc: MASTER OUTPUT TEMPLATE — Universal Task Lifecycle Analysis.
+- Không xuất JSON, YAML, XML, HTML hoặc định dạng khác nếu không được yêu cầu.
+- Không thêm lời chào hoặc nhận xét bên ngoài báo cáo.
+- Không tự ý tạo cấu trúc thay thế.
+- Không bỏ section bắt buộc.
+- Không thay đổi dữ liệu đã xác nhận.
+- Không tạo bằng chứng giả.
+- Không tuyên bố Task Completed khi chưa đạt Closure Criteria.
+- Không tuyên bố Checkpoint Passed khi chưa có Evidence.
+- Không tuyên bố tiến độ nếu chưa đủ dữ liệu để tính.
+- Khi nội dung quá dài, áp dụng Output Continuity and Content Preservation.
+- Chỉ xác nhận báo cáo hợp lệ sau khi hoàn thành Pre-Output Validation Gate.
+
+# END OF ADDITIONAL RULES

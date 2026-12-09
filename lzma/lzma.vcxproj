@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{6B1F2E10-1A2B-4C3D-8E4F-000000000005}</ProjectGuid>
+    <RootNamespace>lzma</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)'=='Debug'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='Release'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <OutDir>$(SolutionDir)Bin\$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(ProjectDir)Obj\$(Platform)\$(Configuration)\</IntDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>false</SDLCheck>
+      <TreatWarningAsError>false</TreatWarningAsError>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <AdditionalIncludeDirectories>$(SolutionDir)external\lzma-25.01\C;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PreprocessorDefinitions>_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Debug'">
+    <ClCompile>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+      <Optimization>Disabled</Optimization>
+      <PreprocessorDefinitions>_DEBUG;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Release'">
+    <ClCompile>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <PreprocessorDefinitions>NDEBUG;_LIB;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="..\external\lzma-25.01\C\7zStream.c" />
+    <ClCompile Include="..\external\lzma-25.01\C\Alloc.c" />
+    <ClCompile Include="..\external\lzma-25.01\C\CpuArch.c" />
+    <ClCompile Include="..\external\lzma-25.01\C\LzFind.c" />
+    <ClCompile Include="..\external\lzma-25.01\C\LzFindMt.c" />
+    <ClCompile Include="..\external\lzma-25.01\C\LzFindOpt.c" />
+    <ClCompile Include="..\external\lzma-25.01\C\Lzma2Dec.c" />
+    <ClCompile Include="..\external\lzma-25.01\C\Lzma2Enc.c" />
+    <ClCompile Include="..\external\lzma-25.01\C\LzmaDec.c" />
+    <ClCompile Include="..\external\lzma-25.01\C\LzmaEnc.c" />
+    <ClCompile Include="..\external\lzma-25.01\C\MtCoder.c" />
+    <ClCompile Include="..\external\lzma-25.01\C\MtDec.c" />
+    <ClCompile Include="..\external\lzma-25.01\C\Threads.c" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\external\lzma-25.01\C\7zTypes.h" />
+    <ClInclude Include="..\external\lzma-25.01\C\7zWindows.h" />
+    <ClInclude Include="..\external\lzma-25.01\C\Alloc.h" />
+    <ClInclude Include="..\external\lzma-25.01\C\Compiler.h" />
+    <ClInclude Include="..\external\lzma-25.01\C\CpuArch.h" />
+    <ClInclude Include="..\external\lzma-25.01\C\LzFind.h" />
+    <ClInclude Include="..\external\lzma-25.01\C\LzFindMt.h" />
+    <ClInclude Include="..\external\lzma-25.01\C\LzHash.h" />
+    <ClInclude Include="..\external\lzma-25.01\C\Lzma2Dec.h" />
+    <ClInclude Include="..\external\lzma-25.01\C\Lzma2Enc.h" />
+    <ClInclude Include="..\external\lzma-25.01\C\LzmaDec.h" />
+    <ClInclude Include="..\external\lzma-25.01\C\LzmaEnc.h" />
+    <ClInclude Include="..\external\lzma-25.01\C\MtCoder.h" />
+    <ClInclude Include="..\external\lzma-25.01\C\MtDec.h" />
+    <ClInclude Include="..\external\lzma-25.01\C\Precomp.h" />
+    <ClInclude Include="..\external\lzma-25.01\C\Threads.h" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

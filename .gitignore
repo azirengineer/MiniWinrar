@@ -1,0 +1,28 @@
+# Build output
+Bin/
+**/Obj/
+# old output folders (before Bin\ and Obj\)
+x64/
+Win32/
+**/bin/
+**/obj/
+*.user
+.vs/
+
+# Manual verification workspace (keys, encrypted/restored files)
+verify/
+
+# Claude Code skills (kept local, not part of the project)
+.claude/
+
+# Vendored libraries: keep only what the build needs (sources, headers, licenses)
+external/zlib-1.3.1/contrib/
+external/zlib-1.3.1/test/
+external/zlib-1.3.1/examples/
+external/zlib-1.3.1/doc/
+
+# Python bytecode
+__pycache__/
+
+# Original assignment (kept local only)
+Task.txt

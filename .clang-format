@@ -1,0 +1,39 @@
+# Code style for mwr/ (Google style, 4-space indent, 120 columns).
+# Readability rules:
+# - One statement per line: an `if`, loop, case or function body never shares its line with the
+#   statement it controls (e.g. `return` always goes on its own line).
+# - A brace that encloses content goes on its own line (Allman style); an empty body stays `{}`
+#   on the same line, e.g. `Foo() noexcept : bar_(0) {}`.
+BasedOnStyle: Google
+IndentWidth: 4
+ColumnLimit: 120
+AccessModifierOffset: -4
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+AllowShortFunctionsOnASingleLine: Empty
+AllowShortBlocksOnASingleLine: Never
+AllowShortCaseLabelsOnASingleLine: false
+AllowShortLambdasOnASingleLine: Empty
+AllowShortEnumsOnASingleLine: false
+InsertBraces: true
+SortIncludes: Never
+IncludeBlocks: Preserve
+BreakBeforeBraces: Custom
+BraceWrapping:
+  AfterCaseLabel: true
+  AfterClass: true
+  AfterControlStatement: Always
+  AfterEnum: true
+  AfterFunction: true
+  AfterNamespace: true
+  AfterStruct: true
+  AfterUnion: true
+  AfterExternBlock: true
+  BeforeCatch: true
+  BeforeElse: true
+  BeforeLambdaBody: true
+  BeforeWhile: true
+  IndentBraces: false
+  SplitEmptyFunction: false
+  SplitEmptyRecord: false
+  SplitEmptyNamespace: false

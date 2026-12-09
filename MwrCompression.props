@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  MwrCompression.props - chooses which compression bricks MiniWinrar is built with.
+
+  MwrCompression = both | zlib | lzma
+    both  MiniWinrar.exe with deflate (zlib) and lzma (LZMA SDK); default compression: deflate
+    zlib  MiniWinrar.exe with deflate only
+    lzma  MiniWinrar.exe with lzma only;                          default compression: lzma
+  "none" (no compression) is always available.
+
+  Change the default on the line below, or pass it to MSBuild:
+    msbuild MiniWinrar.sln /t:MiniWinrar /p:Configuration=Release /p:Platform=x64 /p:MwrCompression=zlib
+
+  The choice becomes two preprocessor macros (C/C++ > Preprocessor > Preprocessor Definitions):
+    MWR_WITH_ZLIB = 1 or 0,  MWR_WITH_LZMA = 1 or 0
+  MiniWinrar.vcxproj compiles and links a library only when its macro is 1.
+
+  Output folder: Bin\<Platform>\<Configuration>\ for "both",
+                 Bin\<Platform>\<Configuration>-zlib\ or -lzma\ for the others,
+  so the three builds never overwrite each other. Imported by MiniWinrar.vcxproj and TestTask.vcxproj.
+-->
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <MwrCompression Condition="'$(MwrCompression)'==''">both</MwrCompression>
+
+    <MwrWithZlib>0</MwrWithZlib>
+    <MwrWithZlib Condition="'$(MwrCompression)'=='both' Or '$(MwrCompression)'=='zlib'">1</MwrWithZlib>
+    <MwrWithLzma>0</MwrWithLzma>
+    <MwrWithLzma Condition="'$(MwrCompression)'=='both' Or '$(MwrCompression)'=='lzma'">1</MwrWithLzma>
+
+    <MwrOutSuffix></MwrOutSuffix>
+    <MwrOutSuffix Condition="'$(MwrCompression)'!='both'">-$(MwrCompression)</MwrOutSuffix>
+  </PropertyGroup>
+
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <PreprocessorDefinitions>MWR_WITH_ZLIB=$(MwrWithZlib);MWR_WITH_LZMA=$(MwrWithLzma);%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+
+  <Target Name="MwrCheckCompression" BeforeTargets="PrepareForBuild"
+          Condition="'$(MwrCompression)'!='both' And '$(MwrCompression)'!='zlib' And '$(MwrCompression)'!='lzma'">
+    <Error Text="MwrCompression must be both, zlib or lzma (got '$(MwrCompression)'). See MwrCompression.props." />
+  </Target>
+</Project>
