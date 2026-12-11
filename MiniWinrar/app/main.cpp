@@ -16,6 +16,7 @@
 #include <vector>
 #include <windows.h>
 
+#include "app/MwrApi.h"
 #include "bricks/cng/CngAesCbc.h"
 #include "bricks/cng/CngAesCbcHmac.h"
 #include "bricks/cng/CngRandom.h"
@@ -70,65 +71,11 @@
     "                                                     to compress) or none\n"
 #endif
 
-/// @brief Value of --compression when the option is not given: deflate if zlib is built in.
-#if MWR_WITH_ZLIB
-static const char kDefaultCompression[] = "deflate";
-#else
-static const char kDefaultCompression[] = "lzma";
-#endif
-
 // ------------------------------------------------------------------------------------- the bricks
 
-/// @brief Every brick of this program. Created once in wmain and never moved (the registry and
-///        the key store keep pointers to them).
-struct Bricks
-{
-    mwr::win32fs::Win32FileSystem fs;     ///< Files and folders (Win32 API).
-    mwr::cng::CngRandom random;           ///< Random numbers (Windows CNG).
-    mwr::cng::CngAesCbcHmacSuite aes;     ///< SymAlgo 2: AES-256-CBC + HMAC-SHA256 (default).
-    mwr::cng::CngAesCbcSuite aes_no_mac;  ///< SymAlgo 3: AES-256-CBC only (encrypt --no-mac).
-    mwr::cng::CngRsaKeyFactory rsa;       ///< KeyWrapAlgo 1: RSA-OAEP-SHA256 keys.
-#if MWR_WITH_ZLIB
-    mwr::zlib::DeflateCodec deflate;  ///< CompressionAlgo 2: raw DEFLATE (zlib).
-#endif
-#if MWR_WITH_LZMA
-    mwr::lzma::LzmaCodec lzma;  ///< CompressionAlgo 3: LZMA2 (LZMA SDK).
-#endif
-    mwr::store::StoreCodec store;       ///< CompressionAlgo 0: no compression.
-    mwr::AlgorithmRegistry algorithms;  ///< Header ID -> brick.
-};
-
-/// @brief Plugs the algorithm bricks into the registry.
-static mwr::ErrorCode Assemble(Bricks& b)
-{
-    mwr::ErrorCode rc = mwr::ErrorCode::kOk;
-#if MWR_WITH_ZLIB
-    rc = b.algorithms.Add(b.deflate);
-#endif
-#if MWR_WITH_LZMA
-    if (rc == mwr::ErrorCode::kOk)
-    {
-        rc = b.algorithms.Add(b.lzma);
-    }
-#endif
-    if (rc == mwr::ErrorCode::kOk)
-    {
-        rc = b.algorithms.Add(b.store);
-    }
-    if (rc == mwr::ErrorCode::kOk)
-    {
-        rc = b.algorithms.Add(b.aes);
-    }
-    if (rc == mwr::ErrorCode::kOk)
-    {
-        rc = b.algorithms.Add(b.aes_no_mac);
-    }
-    if (rc == mwr::ErrorCode::kOk)
-    {
-        rc = b.algorithms.Add(b.rsa);
-    }
-    return rc;
-}
+// struct Bricks (every brick of this program), Assemble() and kDefaultCompression are in
+// app/MwrApi.h / app/MwrApi.cpp. Bricks is created once in wmain and never moved (the registry and
+// the key store keep pointers to them).
 
 /// Process exit codes (documented in the help text and README).
 enum ExitCode : int

@@ -36,6 +36,9 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="app\MwrApi.h">
+      <Filter>app</Filter>
+    </ClInclude>
     <ClInclude Include="bricks\cng\CngAesCbc.h">
       <Filter>bricks\cng</Filter>
     </ClInclude>
@@ -116,6 +119,9 @@
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="app\MwrApi.cpp">
+      <Filter>app</Filter>
+    </ClCompile>
     <ClCompile Include="app\main.cpp">
       <Filter>app</Filter>
     </ClCompile>
