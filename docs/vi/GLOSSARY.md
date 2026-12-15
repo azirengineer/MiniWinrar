@@ -52,6 +52,8 @@ Các thuật ngữ chuyên ngành dùng trong MiniWinrar, kèm nghĩa ngắn g�
 | **Malleability** (tính dễ bị sửa) | Kẻ tấn công sửa ciphertext để plaintext đổi theo cách đoán trước được mà không cần key. Ở CBC: lật một bit ciphertext thì bit tương ứng ở block plaintext kế tiếp bị lật theo. MAC chặn được việc này | `CngAesCbcSuite` (`--no-mac`) không chặn |
 | **Timing attack** | Tấn công đo thời gian xử lý để đoán bí mật | Lý do dùng constant-time |
 | **Zeroize / wipe** | Ghi đè bằng 0 lên khóa sau khi dùng | `SecureZero`, `SecretBytes` |
+| **Rejection sampling** (lấy mẫu loại bỏ) | Chọn chỉ số ngẫu nhiên đều trong [0, n): giá trị ngẫu nhiên rơi vào khối cuối không đủ n thì bỏ và lấy lại, vì chỉ dùng `value % n` sẽ làm số nhỏ dễ ra hơn | `RandomIndex()` trong `app/MiniWinrarApi.cpp` |
+| **Built-in (embedded) key** (khóa nhúng sẵn) | Cặp khóa được biên dịch vào chương trình thay vì đọc từ key store. Ai có chương trình đều giải mã được | `app/DefaultKeys.h` (`kPublicPemDefault`, `kPrivatePemDefault`) |
 
 ## 2. Định dạng file và mã hóa dữ liệu (Encoding)
 
@@ -132,6 +134,7 @@ Các thuật ngữ chuyên ngành dùng trong MiniWinrar, kèm nghĩa ngắn g�
 | **ODR** (One Definition Rule) | Mỗi class/hàm có external linkage chỉ được định nghĩa một kiểu trong cả chương trình. Hai file `.cpp` định nghĩa hai class khác nhau mà cùng tên, cùng namespace là lỗi, và trình biên dịch không báo | Class chỉ dùng trong một file (`ChunkWriter`, `PlainReader`…) có tên riêng, không trùng nhau |
 | **Named constructor / factory** | Hàm static tạo đối tượng và có thể trả lỗi | `RsaPublicKey::FromSpkiDer`, `FolderKeyStore::Open`, `DeflateCompressor::Create` |
 | **Interface** | Phần khai báo công khai (file `.h`): người dùng chỉ cần đọc phần này | `*.h` |
+| **Magic statics** | Từ C++11, biến `static` cục bộ trong hàm được khởi tạo đúng một lần, kể cả khi nhiều luồng gọi hàm cùng lúc | `GetBricks()` trong `app/MwrApi.cpp` |
 
 ## 5. Windows và build
 
@@ -192,6 +195,7 @@ Các thuật ngữ chuyên ngành dùng trong MiniWinrar, kèm nghĩa ngắn g�
 | **Plug-in / extensibility** | Thêm tính năng bằng cách thêm code mới, không sửa code cũ | Thêm codec = thêm thư mục brick + một dòng `Add(...)` |
 | **Platform abstraction** | Che chi tiết hệ điều hành sau interface, để lõi dùng được ở nơi khác | `IFileSystem` ↔ `Win32FileSystem` |
 | **Layer** (tầng) | Nhóm module có quy tắc ai được dùng ai | core → platform → bricks → app |
+| **In-memory key provider** (nguồn khóa trong bộ nhớ) | Một `IKeyProvider` đọc khóa từ văn bản PEM nằm trong bộ nhớ; thay được folder key store mà không sửa pipeline | `DefaultKeyProvider` trong `app/MiniWinrarApi.cpp` |
 
 ## 9. Kiểm thử tự động và đánh giá (Testing and evaluation)
 

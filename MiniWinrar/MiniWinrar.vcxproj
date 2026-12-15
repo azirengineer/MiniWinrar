@@ -91,6 +91,8 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="app\DefaultKeys.h" />
+    <ClInclude Include="app\MiniWinrarApi.h" />
     <ClInclude Include="app\MwrApi.h" />
     <ClInclude Include="bricks\cng\CngAesCbc.h" />
     <ClInclude Include="bricks\cng\CngAesCbcHmac.h" />
@@ -118,6 +120,7 @@
     <ClInclude Include="platform\windows\WinHandles.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="app\MiniWinrarApi.cpp" />
     <ClCompile Include="app\MwrApi.cpp" />
     <ClCompile Include="app\main.cpp" />
     <ClCompile Include="bricks\cng\CngAesCbc.cpp" />

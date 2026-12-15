@@ -52,6 +52,8 @@ Technical terms used in MiniWinrar, with a short meaning and where they appear i
 | **Malleability** | An attacker changes the ciphertext so that the plaintext changes in a predictable way, without the key. In CBC, flipping a ciphertext bit flips the same bit of the next plaintext block. A MAC prevents it | Not prevented by `CngAesCbcSuite` (`--no-mac`) |
 | **Timing attack** | An attack that measures processing time to guess secrets | Why constant-time is used |
 | **Zeroize / wipe** | Overwrite a key with zeros after use | `SecureZero`, `SecretBytes` |
+| **Rejection sampling** | Drawing a uniform random index in [0, n): random values from the incomplete last block of size n are thrown away and drawn again, because `value % n` alone would favour small results | `RandomIndex()` in `app/MiniWinrarApi.cpp` |
+| **Built-in (embedded) key** | A key pair compiled into the program instead of read from a key store. Anyone who has the program can decrypt with it | `app/DefaultKeys.h` (`kPublicPemDefault`, `kPrivatePemDefault`) |
 
 ## 2. File format and data encoding
 
@@ -132,6 +134,7 @@ Technical terms used in MiniWinrar, with a short meaning and where they appear i
 | **ODR** (One Definition Rule) | Every class/function with external linkage may have only one definition in the whole program. Two `.cpp` files defining different classes with the same name in the same namespace is an error the compiler does not report | File-local classes (`ChunkWriter`, `PlainReader`…) have unique names |
 | **Named constructor / factory** | A static function that creates an object and can return an error | `RsaPublicKey::FromSpkiDer`, `FolderKeyStore::Open`, `DeflateCompressor::Create` |
 | **Interface** | The public declarations (the `.h` file): users only need to read this part | `*.h` |
+| **Magic statics** | Since C++11 a function-local `static` variable is initialized exactly once, even when several threads call the function at the same time | `GetBricks()` in `app/MwrApi.cpp` |
 
 ## 5. Windows and build
 
@@ -192,6 +195,7 @@ Technical terms used in MiniWinrar, with a short meaning and where they appear i
 | **Plug-in / extensibility** | Adding features by adding new code, not changing old code | New codec = new brick folder + one `Add(...)` line |
 | **Platform abstraction** | Hiding OS details behind an interface so the core can be used elsewhere | `IFileSystem` ↔ `Win32FileSystem` |
 | **Layer** | A group of modules with rules about who may use whom | core → platform → bricks → app |
+| **In-memory key provider** | An `IKeyProvider` that parses keys from PEM text held in memory; it replaces the folder key store without changing the pipeline | `DefaultKeyProvider` in `app/MiniWinrarApi.cpp` |
 
 ## 9. Testing and evaluation
 

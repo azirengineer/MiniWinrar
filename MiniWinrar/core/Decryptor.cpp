@@ -789,4 +789,74 @@ ErrorCode DecryptMwr(const Components& parts, const std::wstring& mwr_path, cons
     return ErrorCode::kOk;
 }
 
+/// @brief Appends `count` bytes of entry data from `plain` to `out`, one buffer at a time, so memory
+///        grows with the data actually decrypted rather than with a size claimed by the archive.
+static ErrorCode AppendData(PlainReader& plain, std::vector<std::uint8_t>& out, std::uint64_t count)
+{
+    while (count > 0)
+    {
+        const std::size_t step = count < kCopyBufferSize ? static_cast<std::size_t>(count) : kCopyBufferSize;
+        const std::size_t old_size = out.size();
+        out.resize(old_size + step);
+        const ErrorCode rc = plain.ReadExact(MutableByteView(out).subspan(old_size, step));
+        if (rc != ErrorCode::kOk)
+        {
+            return rc;
+        }
+        count -= step;
+    }
+    return ErrorCode::kOk;
+}
+
+ErrorCode DecryptMwrToMemory(const Components& parts, const std::wstring& mwr_path, std::vector<std::uint8_t>& content,
+                             HeaderInfo& header)
+{
+    content.clear();
+    header = HeaderInfo();
+
+    // 1. Header, bricks, private key, session key.
+    OpenedArchive archive;
+    ErrorCode rc = OpenArchive(parts, mwr_path, archive);
+    if (rc != ErrorCode::kOk)
+    {
+        return rc;
+    }
+    header = archive.header;
+    if (archive.header.archive_type != kArchiveSingleFile)
+    {
+        return SetError(ErrorCode::kInvalidArgument, "The archive holds a folder, not a single file");
+    }
+    if (archive.header.original_size > static_cast<std::uint64_t>(content.max_size()))
+    {
+        return SetError(ErrorCode::kInvalidArgument, "The file is too big to be decrypted into memory");
+    }
+    std::unique_ptr<IChunkCipher> cipher;
+    rc = UnwrapSessionKey(parts, archive, cipher);
+    if (rc != ErrorCode::kOk)
+    {
+        return rc;
+    }
+
+    // 2. Decrypt + decompress the one entry into `content` (ForEachEntry verifies path, end and size).
+    std::uint64_t chunk_count = 0;
+    rc = ForEachEntry(
+        parts.fs, archive, *cipher,
+        [&content](const FileMetadata& meta, const std::wstring&, PlainReader& plain) -> ErrorCode
+        {
+            if (meta.file_type != FileType::kRegular)
+            {
+                return SetError(ErrorCode::kInvalidData, "The archive entry is not a regular file");
+            }
+            return AppendData(plain, content, meta.size);
+        },
+        chunk_count);
+    if (rc != ErrorCode::kOk)
+    {
+        content.clear();
+        content.shrink_to_fit();
+        return rc;
+    }
+    return ErrorCode::kOk;
+}
+
 }  // namespace mwr

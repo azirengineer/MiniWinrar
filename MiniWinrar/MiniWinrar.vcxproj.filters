@@ -36,6 +36,12 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="app\DefaultKeys.h">
+      <Filter>app</Filter>
+    </ClInclude>
+    <ClInclude Include="app\MiniWinrarApi.h">
+      <Filter>app</Filter>
+    </ClInclude>
     <ClInclude Include="app\MwrApi.h">
       <Filter>app</Filter>
     </ClInclude>
@@ -119,6 +125,9 @@
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="app\MiniWinrarApi.cpp">
+      <Filter>app</Filter>
+    </ClCompile>
     <ClCompile Include="app\MwrApi.cpp">
       <Filter>app</Filter>
     </ClCompile>

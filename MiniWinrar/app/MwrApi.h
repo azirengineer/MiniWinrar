@@ -1,15 +1,13 @@
 // MwrApi.h: the MiniWinrar features as plain functions, for code that calls them directly instead of
 // going through the command line.
 //
-// Usage:
-//   static Bricks b;                      // create once, never move (the registry keeps pointers)
-//   if (Assemble(b) != mwr::ErrorCode::kOk) { ... }
+// Usage (no setup: the bricks are created and assembled on the first call, see GetBricks()):
 //   mwr::KeyInfo key;
-//   MwrKeygen(b, L"D:\\keys", "alice", key);
+//   MwrKeygen(L"D:\\keys", "alice", key);
 //   mwr::EncryptResult er;
-//   MwrEncrypt(b, L"D:\\keys", L"D:\\data", key.id, L"", "lzma", false, er);   // -> D:\data.mwr
+//   MwrEncrypt(L"D:\\keys", L"D:\\data", key.id, L"", "lzma", false, er);   // -> D:\data.mwr
 //   mwr::ExtractResult xr;
-//   MwrDecrypt(b, L"D:\\keys", L"D:\\data.mwr", L"D:\\restored", true, xr);
+//   MwrDecrypt(L"D:\\keys", L"D:\\data.mwr", L"D:\\restored", true, xr);
 //
 // Every function returns an mwr::ErrorCode (kOk = success; mwr::LastErrorMessage() explains a
 // failure), hands its results back through out parameters and prints nothing. An empty `keystore`
@@ -72,29 +70,38 @@ struct Bricks
     mwr::AlgorithmRegistry algorithms;  ///< Header ID -> brick.
 };
 
-/// @brief Plugs the algorithm bricks into the registry. Call it once before any Mwr* function.
+/// @brief Plugs the algorithm bricks into the registry. Call it once per Bricks object
+///        (the Mwr* functions do not need it: they use GetBricks()).
 mwr::ErrorCode Assemble(Bricks& b);
+
+/// @brief The bricks shared by the Mwr* functions of this file: one Bricks
+///        object, created and assembled on the first call and kept until the program exits.
+///        The first call is thread-safe (C++11 "magic statics": a function-local static is
+///        initialized exactly once even when several threads call at the same time).
+/// @param out Receives the assembled bricks.
+/// @return kOk, or the error of Assemble().
+mwr::ErrorCode GetBricks(const Bricks*& out);
 
 /// @brief Generates a new RSA-3072 key pair (like `keygen --name <name>`).
 /// @param keystore Key store folder; empty = default location.
 /// @param name     Free-text label of the key (UTF-8), may be empty.
 /// @param out      Receives the new key's ID (SHA-256 of the public key), algorithm and name.
-mwr::ErrorCode MwrKeygen(const Bricks& b, const std::wstring& keystore, const std::string& name, mwr::KeyInfo& out);
+mwr::ErrorCode MwrKeygen(const std::wstring& keystore, const std::string& name, mwr::KeyInfo& out);
 
 /// @brief Lists the keys of the store (like `keys list`). `has_private` = the key can decrypt.
-mwr::ErrorCode MwrListKeys(const Bricks& b, const std::wstring& keystore, std::vector<mwr::KeyInfo>& out);
+mwr::ErrorCode MwrListKeys(const std::wstring& keystore, std::vector<mwr::KeyInfo>& out);
 
 /// @brief Exports a public key as `<keyid>.pub.pem` into `out_dir` (like `keys export`).
 /// @param out_path Receives the full path of the written PEM file.
-mwr::ErrorCode MwrExportKey(const Bricks& b, const std::wstring& keystore, const std::string& key_id,
-                            const std::wstring& out_dir, std::wstring& out_path);
+mwr::ErrorCode MwrExportKey(const std::wstring& keystore, const std::string& key_id, const std::wstring& out_dir,
+                            std::wstring& out_path);
 
 /// @brief Adds someone else's public key from a PEM file (like `keys import`); encrypt only.
-mwr::ErrorCode MwrImportKey(const Bricks& b, const std::wstring& keystore, const std::wstring& pem_file,
-                            const std::string& name, mwr::KeyInfo& out);
+mwr::ErrorCode MwrImportKey(const std::wstring& keystore, const std::wstring& pem_file, const std::string& name,
+                            mwr::KeyInfo& out);
 
 /// @brief Deletes a key without asking (like `keys delete <keyid> --yes`).
-mwr::ErrorCode MwrDeleteKey(const Bricks& b, const std::wstring& keystore, const std::string& key_id);
+mwr::ErrorCode MwrDeleteKey(const std::wstring& keystore, const std::string& key_id);
 
 /// @brief Compresses + encrypts a file or folder into a .mwr archive (like `encrypt`).
 /// @param input       File or folder to archive.
@@ -103,19 +110,18 @@ mwr::ErrorCode MwrDeleteKey(const Bricks& b, const std::wstring& keystore, const
 /// @param compression "deflate", "lzma" or "none"; empty = the build's default.
 /// @param no_mac      true = AES-256-CBC only, without HMAC: changes are NOT detected (not recommended).
 /// @param out         Receives sizes, counts and skipped links.
-mwr::ErrorCode MwrEncrypt(const Bricks& b, const std::wstring& keystore, const std::wstring& input,
-                          const std::string& key_id, const std::wstring& output, const std::string& compression,
-                          bool no_mac, mwr::EncryptResult& out);
+mwr::ErrorCode MwrEncrypt(const std::wstring& keystore, const std::wstring& input, const std::string& key_id,
+                          const std::wstring& output, const std::string& compression, bool no_mac,
+                          mwr::EncryptResult& out);
 
 /// @brief Decrypts + extracts a .mwr archive and restores metadata (like `decrypt`).
 /// @param file      The .mwr archive.
 /// @param out_dir   Destination folder; empty = the archive's folder.
 /// @param overwrite true = replace an existing output.
 /// @param out       Receives the output path, counts and warnings.
-mwr::ErrorCode MwrDecrypt(const Bricks& b, const std::wstring& keystore, const std::wstring& file,
-                          const std::wstring& out_dir, bool overwrite, mwr::ExtractResult& out);
+mwr::ErrorCode MwrDecrypt(const std::wstring& keystore, const std::wstring& file, const std::wstring& out_dir,
+                          bool overwrite, mwr::ExtractResult& out);
 
 /// @brief Reads the header of a .mwr archive, and its entry list if the private key is present
 ///        (like `info`). If only the entries cannot be read, `out.entries_error` says why.
-mwr::ErrorCode MwrInfo(const Bricks& b, const std::wstring& keystore, const std::wstring& file,
-                       mwr::ArchiveInfo& out);
+mwr::ErrorCode MwrInfo(const std::wstring& keystore, const std::wstring& file, mwr::ArchiveInfo& out);

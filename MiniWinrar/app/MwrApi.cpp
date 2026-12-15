@@ -45,6 +45,20 @@ mwr::ErrorCode Assemble(Bricks& b)
     return rc;
 }
 
+/// @brief The shared bricks: created and assembled once, on the first call (thread-safe).
+mwr::ErrorCode GetBricks(const Bricks*& out)
+{
+    static Bricks bricks;  // static: lives until exit, never moves (the registry keeps pointers)
+    static const mwr::ErrorCode assembled = Assemble(bricks);
+    out = nullptr;
+    if (assembled != mwr::ErrorCode::kOk)
+    {
+        return mwr::SetError(assembled, "The algorithm bricks could not be assembled");
+    }
+    out = &bricks;
+    return mwr::ErrorCode::kOk;
+}
+
 /// @brief Reads an environment variable; empty if it is not set.
 static std::wstring ReadEnvironmentVariable(const wchar_t* name)
 {
@@ -91,8 +105,15 @@ static mwr::ErrorCode OpenKeyStoreAt(const Bricks& b, const std::wstring& keysto
 /// @param keystore Key store folder; empty = default location.
 /// @param name     Free-text label of the key (UTF-8), may be empty.
 /// @param out      Receives the new key's ID (SHA-256 of the public key), algorithm and name.
-mwr::ErrorCode MwrKeygen(const Bricks& b, const std::wstring& keystore, const std::string& name, mwr::KeyInfo& out)
+mwr::ErrorCode MwrKeygen(const std::wstring& keystore, const std::string& name, mwr::KeyInfo& out)
 {
+    const Bricks* bricks = nullptr;
+    const mwr::ErrorCode assembled = GetBricks(bricks);
+    if (assembled != mwr::ErrorCode::kOk)
+    {
+        return assembled;
+    }
+    const Bricks& b = *bricks;
     std::unique_ptr<mwr::folderkeystore::FolderKeyStore> keys;
     const mwr::ErrorCode rc = OpenKeyStoreAt(b, keystore, keys);
     if (rc != mwr::ErrorCode::kOk)
@@ -103,8 +124,15 @@ mwr::ErrorCode MwrKeygen(const Bricks& b, const std::wstring& keystore, const st
 }
 
 /// @brief Lists the keys of the store (like `keys list`). `has_private` = the key can decrypt.
-mwr::ErrorCode MwrListKeys(const Bricks& b, const std::wstring& keystore, std::vector<mwr::KeyInfo>& out)
+mwr::ErrorCode MwrListKeys(const std::wstring& keystore, std::vector<mwr::KeyInfo>& out)
 {
+    const Bricks* bricks = nullptr;
+    const mwr::ErrorCode assembled = GetBricks(bricks);
+    if (assembled != mwr::ErrorCode::kOk)
+    {
+        return assembled;
+    }
+    const Bricks& b = *bricks;
     std::unique_ptr<mwr::folderkeystore::FolderKeyStore> keys;
     const mwr::ErrorCode rc = OpenKeyStoreAt(b, keystore, keys);
     if (rc != mwr::ErrorCode::kOk)
@@ -116,9 +144,16 @@ mwr::ErrorCode MwrListKeys(const Bricks& b, const std::wstring& keystore, std::v
 
 /// @brief Exports a public key as `<keyid>.pub.pem` into `out_dir` (like `keys export`).
 /// @param out_path Receives the full path of the written PEM file.
-mwr::ErrorCode MwrExportKey(const Bricks& b, const std::wstring& keystore, const std::string& key_id,
-                            const std::wstring& out_dir, std::wstring& out_path)
+mwr::ErrorCode MwrExportKey(const std::wstring& keystore, const std::string& key_id, const std::wstring& out_dir,
+                            std::wstring& out_path)
 {
+    const Bricks* bricks = nullptr;
+    const mwr::ErrorCode assembled = GetBricks(bricks);
+    if (assembled != mwr::ErrorCode::kOk)
+    {
+        return assembled;
+    }
+    const Bricks& b = *bricks;
     if (key_id.empty() || out_dir.empty())
     {
         return mwr::SetError(mwr::ErrorCode::kInvalidArgument, "MwrExportKey needs a key ID and an output folder");
@@ -133,9 +168,16 @@ mwr::ErrorCode MwrExportKey(const Bricks& b, const std::wstring& keystore, const
 }
 
 /// @brief Adds someone else's public key from a PEM file (like `keys import`); encrypt only.
-mwr::ErrorCode MwrImportKey(const Bricks& b, const std::wstring& keystore, const std::wstring& pem_file,
-                            const std::string& name, mwr::KeyInfo& out)
+mwr::ErrorCode MwrImportKey(const std::wstring& keystore, const std::wstring& pem_file, const std::string& name,
+                            mwr::KeyInfo& out)
 {
+    const Bricks* bricks = nullptr;
+    const mwr::ErrorCode assembled = GetBricks(bricks);
+    if (assembled != mwr::ErrorCode::kOk)
+    {
+        return assembled;
+    }
+    const Bricks& b = *bricks;
     if (pem_file.empty())
     {
         return mwr::SetError(mwr::ErrorCode::kInvalidArgument, "MwrImportKey needs a .pub.pem file");
@@ -150,8 +192,15 @@ mwr::ErrorCode MwrImportKey(const Bricks& b, const std::wstring& keystore, const
 }
 
 /// @brief Deletes a key without asking (like `keys delete <keyid> --yes`).
-mwr::ErrorCode MwrDeleteKey(const Bricks& b, const std::wstring& keystore, const std::string& key_id)
+mwr::ErrorCode MwrDeleteKey(const std::wstring& keystore, const std::string& key_id)
 {
+    const Bricks* bricks = nullptr;
+    const mwr::ErrorCode assembled = GetBricks(bricks);
+    if (assembled != mwr::ErrorCode::kOk)
+    {
+        return assembled;
+    }
+    const Bricks& b = *bricks;
     if (key_id.empty())
     {
         return mwr::SetError(mwr::ErrorCode::kInvalidArgument, "MwrDeleteKey needs a key ID");
@@ -172,10 +221,17 @@ mwr::ErrorCode MwrDeleteKey(const Bricks& b, const std::wstring& keystore, const
 /// @param compression "deflate", "lzma" or "none"; empty = the build's default.
 /// @param no_mac      true = AES-256-CBC only, without HMAC: changes are NOT detected (not recommended).
 /// @param out         Receives sizes, counts and skipped links.
-mwr::ErrorCode MwrEncrypt(const Bricks& b, const std::wstring& keystore, const std::wstring& input,
-                          const std::string& key_id, const std::wstring& output, const std::string& compression,
-                          bool no_mac, mwr::EncryptResult& out)
+mwr::ErrorCode MwrEncrypt(const std::wstring& keystore, const std::wstring& input, const std::string& key_id,
+                          const std::wstring& output, const std::string& compression, bool no_mac,
+                          mwr::EncryptResult& out)
 {
+    const Bricks* bricks = nullptr;
+    const mwr::ErrorCode assembled = GetBricks(bricks);
+    if (assembled != mwr::ErrorCode::kOk)
+    {
+        return assembled;
+    }
+    const Bricks& b = *bricks;
     if (input.empty() || key_id.empty())
     {
         return mwr::SetError(mwr::ErrorCode::kInvalidArgument, "MwrEncrypt needs an input path and a key ID");
@@ -211,9 +267,16 @@ mwr::ErrorCode MwrEncrypt(const Bricks& b, const std::wstring& keystore, const s
 /// @param out_dir   Destination folder; empty = the archive's folder.
 /// @param overwrite true = replace an existing output.
 /// @param out       Receives the output path, counts and warnings.
-mwr::ErrorCode MwrDecrypt(const Bricks& b, const std::wstring& keystore, const std::wstring& file,
-                          const std::wstring& out_dir, bool overwrite, mwr::ExtractResult& out)
+mwr::ErrorCode MwrDecrypt(const std::wstring& keystore, const std::wstring& file, const std::wstring& out_dir,
+                          bool overwrite, mwr::ExtractResult& out)
 {
+    const Bricks* bricks = nullptr;
+    const mwr::ErrorCode assembled = GetBricks(bricks);
+    if (assembled != mwr::ErrorCode::kOk)
+    {
+        return assembled;
+    }
+    const Bricks& b = *bricks;
     if (file.empty())
     {
         return mwr::SetError(mwr::ErrorCode::kInvalidArgument, "MwrDecrypt needs a .mwr file");
@@ -241,9 +304,15 @@ mwr::ErrorCode MwrDecrypt(const Bricks& b, const std::wstring& keystore, const s
 
 /// @brief Reads the header of a .mwr archive, and its entry list if the private key is present
 ///        (like `info`). If only the entries cannot be read, `out.entries_error` says why.
-mwr::ErrorCode MwrInfo(const Bricks& b, const std::wstring& keystore, const std::wstring& file,
-                       mwr::ArchiveInfo& out)
+mwr::ErrorCode MwrInfo(const std::wstring& keystore, const std::wstring& file, mwr::ArchiveInfo& out)
 {
+    const Bricks* bricks = nullptr;
+    const mwr::ErrorCode assembled = GetBricks(bricks);
+    if (assembled != mwr::ErrorCode::kOk)
+    {
+        return assembled;
+    }
+    const Bricks& b = *bricks;
     if (file.empty())
     {
         return mwr::SetError(mwr::ErrorCode::kInvalidArgument, "MwrInfo needs a .mwr file");

@@ -88,6 +88,19 @@ ErrorCode ReadArchiveInfo(const Components& parts, const std::wstring& mwr_path,
 ErrorCode DecryptMwr(const Components& parts, const std::wstring& mwr_path, const std::wstring& out_dir, bool overwrite,
                      ExtractResult& result);
 
+/// @brief Decrypts and decompresses a single-file .mwr archive into memory; nothing is written to disk.
+///
+/// The same checks as DecryptMwr (tags, entry path, end of stream, total size), but the file content
+/// is returned in `content` instead of being written to a file.
+/// @param[in]  parts    File system (to read the archive), key provider (with the private key), registry.
+/// @param[in]  mwr_path Encrypted archive; must hold ONE file (made from a file, not a folder).
+/// @param[out] content  The decrypted file content; empty on error (no unverified bytes are returned).
+/// @param[out] header   The archive header (algorithms, key ID, sizes).
+/// @return kOk; kInvalidArgument for a folder archive or one too big for memory; otherwise the
+///         errors of DecryptMwr.
+ErrorCode DecryptMwrToMemory(const Components& parts, const std::wstring& mwr_path, std::vector<std::uint8_t>& content,
+                             HeaderInfo& header);
+
 /// @brief Checks one entry path against the archive layout, the generic rules ("..", separators,
 ///        control characters) and the file system's own naming rules (IFileSystem::IsValidName).
 /// @param[in]     fs       File system the entry will be written to.
