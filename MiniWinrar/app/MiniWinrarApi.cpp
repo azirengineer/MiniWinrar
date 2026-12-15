@@ -1,12 +1,17 @@
 // MiniWinrarApi.cpp: definitions of MwrEncryptFile / MwrDecryptFile (see app/MiniWinrarApi.h).
 // The keys come from app/DefaultKeys.h through an in-memory key provider (DefaultKeyProvider), so
 // no key store folder is read or written; everything else is the normal MiniWinrar pipeline.
+//
+// C++11 syntax only: this file must also build with toolset v120 (Visual Studio 2013), which has no
+// constexpr, no noexcept and no thread-safe initialization of function-local statics.
 #include "app/MiniWinrarApi.h"
 
 #include <cstdint>
 #include <iterator>
 #include <memory>
+#include <new>
 #include <string>
+#include <unordered_map>
 #include <vector>
 
 #include "app/DefaultKeys.h"
@@ -22,6 +27,8 @@
 #include "core/Encryptor.h"
 #include "core/KeyId.h"
 #include "core/KeyStore.h"
+
+#include <windows.h>
 
 // The build chooses the compression bricks (MwrCompression.props sets these macros).
 // Without the macros (another build system) both bricks are built.
@@ -92,19 +99,43 @@ static mwr::ErrorCode AssembleMiniWinrarBricks(MiniWinrarBricks& b)
     return rc;
 }
 
+/// One-time initialization state of the shared bricks. INIT_ONCE_STATIC_INIT is a constant, so
+/// these three variables are ready before any code runs (no static initialization order problem).
+static INIT_ONCE shared_bricks_once = INIT_ONCE_STATIC_INIT;
+static MiniWinrarBricks* shared_bricks = nullptr;  ///< Created once, kept until the program exits.
+static mwr::ErrorCode shared_bricks_status = mwr::ErrorCode::kOk;
+
+/// @brief Runs exactly once (called by InitOnceExecuteOnce): creates and assembles the bricks.
+static BOOL CALLBACK CreateSharedBricks(PINIT_ONCE, PVOID, PVOID*)
+{
+    shared_bricks = new (std::nothrow) MiniWinrarBricks();
+    if (shared_bricks == nullptr)
+    {
+        shared_bricks_status = mwr::ErrorCode::kInternalError;
+        return TRUE;
+    }
+    shared_bricks_status = AssembleMiniWinrarBricks(*shared_bricks);
+    return TRUE;
+}
+
 /// @brief The bricks of this file: created and assembled once, on the first call, and kept until
-///        the program exits. Thread-safe: since C++11 a function-local static is initialized
-///        exactly once even when several threads call at the same time ("magic statics").
+///        the program exits.
+///
+/// Thread-safe one-time initialization (works with toolset v120, where a function-local static is
+/// NOT initialized thread-safely): InitOnceExecuteOnce (Windows) runs CreateSharedBricks exactly
+/// once; other threads that call at the same time wait until it has finished.
 static mwr::ErrorCode GetMiniWinrarBricks(const MiniWinrarBricks*& out)
 {
-    static MiniWinrarBricks bricks;
-    static const mwr::ErrorCode assembled = AssembleMiniWinrarBricks(bricks);
     out = nullptr;
-    if (assembled != mwr::ErrorCode::kOk)
+    if (!InitOnceExecuteOnce(&shared_bricks_once, CreateSharedBricks, nullptr, nullptr))
     {
-        return mwr::SetError(assembled, "The algorithm bricks could not be assembled");
+        return mwr::SetError(mwr::ErrorCode::kInternalError, "InitOnceExecuteOnce failed");
     }
-    out = &bricks;
+    if (shared_bricks_status != mwr::ErrorCode::kOk)
+    {
+        return mwr::SetError(shared_bricks_status, "The algorithm bricks could not be assembled");
+    }
+    out = shared_bricks;
     return mwr::ErrorCode::kOk;
 }
 
@@ -136,14 +167,14 @@ public:
     /// @brief Parses the public key of the built-in key pair `key_id_hex`.
     mwr::ErrorCode LoadPublic(const std::string& key_id_hex, std::unique_ptr<mwr::IPublicKey>& out) const override
     {
-        const auto found = kPublicPemDefault.find(key_id_hex);
+        const std::unordered_map<std::string, DefaultPem>::const_iterator found = kPublicPemDefault.find(key_id_hex);
         if (found == kPublicPemDefault.end())
         {
             return mwr::SetError(mwr::ErrorCode::kNotFound, "No built-in key with key ID " + key_id_hex);
         }
-        const mwr::ByteView pem = found->second;
+        const DefaultPem& pem = found->second;
         const mwr::ErrorCode rc =
-            factory_.PublicFromPem(std::string(reinterpret_cast<const char*>(pem.data()), pem.size()), out);
+            factory_.PublicFromPem(std::string(reinterpret_cast<const char*>(pem.data), pem.size), out);
         if (rc != mwr::ErrorCode::kOk)
         {
             return rc;
@@ -155,13 +186,14 @@ public:
     mwr::ErrorCode LoadPrivate(const mwr::KeyId& key_id, std::unique_ptr<mwr::IPrivateKey>& out) const override
     {
         const std::string key_id_hex = mwr::ToHex(mwr::ByteView(key_id));
-        const auto found = kPrivatePemDefault.find(key_id_hex);
+        const std::unordered_map<std::string, DefaultPem>::const_iterator found = kPrivatePemDefault.find(key_id_hex);
         if (found == kPrivatePemDefault.end())
         {
             return mwr::SetError(mwr::ErrorCode::kNotFound,
                                  "The archive was encrypted for key " + key_id_hex + ", which is not a built-in key");
         }
-        const mwr::ErrorCode rc = factory_.PrivateFromPem(found->second, out);
+        const DefaultPem& pem = found->second;
+        const mwr::ErrorCode rc = factory_.PrivateFromPem(mwr::ByteView(pem.data, pem.size), out);
         if (rc != mwr::ErrorCode::kOk)
         {
             return rc;
@@ -246,8 +278,7 @@ mwr::ErrorCode MwrEncryptFile(const std::wstring& input, const std::wstring& out
     if (meta.file_type != mwr::FileType::kRegular)
     {
         return mwr::SetError(mwr::ErrorCode::kInvalidArgument,
-                             "MwrEncryptFile encrypts one regular file, not a "
-                             "folder or a link");
+                             "MwrEncryptFile encrypts one regular file, not a folder or a link");
     }
     const std::wstring target = output.empty() ? input + L".mwr" : output;
 

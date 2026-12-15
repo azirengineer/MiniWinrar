@@ -23,15 +23,28 @@
 ///   as bytes (ASCII codes), without a terminating 0.
 /// - Key ID: the first 16 bytes of SHA-256 over the DER public key, as 32 lowercase hex
 ///   characters; stored in the .mwr header so the reader knows which private key to use.
-/// - mwr::ByteView: pointer + size of a byte array (core/Bytes.h); `{"<keyid>", kPublic1}` builds
-///   one from the array, so the size travels with the pointer.
+/// - DefaultPem: pointer + size of one PEM array; `{"<keyid>", kPublic1}` builds one from the
+///   array (template constructor), so the size travels with the pointer.
 ///
 /// Include this header in ONE .cpp file only (each file that includes it gets its own copy).
+/// C++11 only (it must also build with toolset v120 / Visual Studio 2013): no constexpr, no noexcept.
+#include <cstddef>
 #include <cstdint>
 #include <string>
 #include <unordered_map>
 
-#include "core/Bytes.h"
+/// @brief One PEM text of this file: where its bytes start and how many there are.
+struct DefaultPem
+{
+    /// @brief Takes the address and the length of a byte array such as kPublic1 (implicit, so a map
+    ///        entry can be written `{"<keyid>", kPublic1}`).
+    template <std::size_t N>
+    DefaultPem(const std::uint8_t (&bytes)[N]) : data(bytes), size(N)  // NOLINT(google-explicit-constructor)
+    {}
+
+    const std::uint8_t* data;  ///< First byte of the PEM text.
+    std::size_t size;          ///< Number of bytes (no terminating 0).
+};
 
 // clang-format off
 // ---------------------------------------------------------------- key pair 1: a4c286c21c683843c9e1e129c5c6687a
@@ -2077,7 +2090,7 @@ const std::uint8_t kPrivate10[] = {
 // clang-format on
 
 /// @brief Key ID -> public key PEM bytes (encrypt). MwrEncryptFile picks one entry at random.
-const std::unordered_map<std::string, mwr::ByteView> kPublicPemDefault{
+const std::unordered_map<std::string, DefaultPem> kPublicPemDefault{
     {"a4c286c21c683843c9e1e129c5c6687a", kPublic1}, {"b4aaebf4936cb20d86b22ee35ff7a647", kPublic2},
     {"892d1d3e296acd16068ff70f3d36af3b", kPublic3}, {"e1a5b9cecda6c1d94c4468537b49a369", kPublic4},
     {"e0442a3765c9e5558be9753fba1638ca", kPublic5}, {"2bc4d12d025ce440cc21eb5b123a3cc3", kPublic6},
@@ -2086,7 +2099,7 @@ const std::unordered_map<std::string, mwr::ByteView> kPublicPemDefault{
 };
 
 /// @brief Key ID -> private key PEM bytes (decrypt; secret).
-const std::unordered_map<std::string, mwr::ByteView> kPrivatePemDefault{
+const std::unordered_map<std::string, DefaultPem> kPrivatePemDefault{
     {"a4c286c21c683843c9e1e129c5c6687a", kPrivate1}, {"b4aaebf4936cb20d86b22ee35ff7a647", kPrivate2},
     {"892d1d3e296acd16068ff70f3d36af3b", kPrivate3}, {"e1a5b9cecda6c1d94c4468537b49a369", kPrivate4},
     {"e0442a3765c9e5558be9753fba1638ca", kPrivate5}, {"2bc4d12d025ce440cc21eb5b123a3cc3", kPrivate6},

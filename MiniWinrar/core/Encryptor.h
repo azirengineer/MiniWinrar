@@ -37,11 +37,23 @@ namespace mwr
 {
 
 /// @brief Which bricks encrypt the data (the key-wrap brick comes from the recipient's key).
+///
+/// It has a constructor (rather than being an aggregate) so it can also be built in C++11, where a
+/// struct with a default member value such as `chunk_size = ...` cannot use `{a, b}` aggregate
+/// initialization. `EncryptSettings settings{deflate, aes};` works the same in C++11 and C++14.
 struct EncryptSettings
 {
+    /// @param compression_brick Compresses the entry stream before encryption.
+    /// @param cipher_suite      Encrypts and authenticates each chunk.
+    /// @param chunk_bytes       Plaintext bytes per chunk (kDefaultChunkSize = 1 MiB).
+    EncryptSettings(const ICompressionCodec& compression_brick, const ICipherSuite& cipher_suite,
+                    std::uint32_t chunk_bytes = kDefaultChunkSize)
+        : compression(compression_brick), cipher(cipher_suite), chunk_size(chunk_bytes)
+    {}
+
     const ICompressionCodec& compression;
     const ICipherSuite& cipher;
-    std::uint32_t chunk_size = kDefaultChunkSize;
+    std::uint32_t chunk_size;
 };
 
 /// @brief Summary returned to the command line.

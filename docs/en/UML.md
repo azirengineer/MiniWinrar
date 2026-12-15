@@ -134,6 +134,7 @@ classDiagram
         +ICompressionCodec& compression
         +ICipherSuite& cipher
         +uint32 chunk_size
+        +EncryptSettings(ICompressionCodec& compression, ICipherSuite& cipher, uint32 chunk_size)
     }
     class FolderKeyStore
     class main_cpp {
